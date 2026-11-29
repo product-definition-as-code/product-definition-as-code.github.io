@@ -103,6 +103,7 @@ export default defineConfig({
       },
       sidebar: [
         { label: 'Adoption', slug: 'adoption' },
+        { label: 'Formal verification', slug: 'formal-verification' },
         { label: 'Templates', slug: 'templates' },
         { label: 'Manifesto', slug: 'manifesto' },
         { label: 'Diagrams', slug: 'diagrams' },

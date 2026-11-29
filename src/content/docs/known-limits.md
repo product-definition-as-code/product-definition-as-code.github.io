@@ -36,6 +36,10 @@ environment is delivery evidence, which the methodology gives a place to land (c
 statuses, coverage of cited scenarios) without claiming it. A green model and a divergent
 reality can coexist, and detecting that divergence is on you.
 
+## Formal verification research
+
+The owner accepted the [completed research and executable reference](/formal-verification/). Current evidence justifies no normative extension, formal profile or v0.4.0 release. The failed benefit threshold, governance friction and unresolved source-to-intent fidelity remain explicit. Scale work was deferred and the adopter study omitted. Agent review is not independent human expert validation; the reference does not establish production readiness.
+
 ## Topology
 
 The model repository may sit beside the code it describes or stand alone; both topologies
