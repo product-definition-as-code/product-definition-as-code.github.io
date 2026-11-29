@@ -335,6 +335,7 @@ for (const file of readdirSync(join(specRepo, 'spec'))) {
     '## Proof',
     '',
     `- [demo.sh](${site}/demo.sh): the three-minute demo as a runnable POSIX script; an agent can execute it in a temporary directory`,
+    `- [PDaC with proof-driven development](${site}/formal-verification/): accepted non-normative findings, practical integration guidance and an executable reference; v0.3.0 unchanged`,
     `- [Known limits](${site}/known-limits/): what PDaC cannot claim yet, named before anyone has to discover it`,
     '',
     '## Reference',
@@ -392,6 +393,10 @@ for (const file of readdirSync(join(specRepo, 'spec'))) {
   const knownLimits = readFileSync(join(root, 'src', 'content', 'docs', 'known-limits.md'), 'utf8')
     .replace(/^---\n[\s\S]*?\n---\n/, '');
   section('Known limits', `${site}/known-limits/`, knownLimits);
+
+  const formalVerification = readFileSync(join(root, 'src', 'content', 'docs', 'formal-verification.md'), 'utf8')
+    .replace(/^---[\s\S]*?---\s*/, '');
+  section('PDaC with proof-driven development (non-normative guidance)', `${site}/formal-verification/`, formalVerification);
 
   writeFileSync(join(root, 'public', 'llms-full.txt'), parts.join('\n'));
 }

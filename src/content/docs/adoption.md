@@ -150,6 +150,10 @@ The person decides whether the work is ready. Ready work goes into your usual pr
 
 This review is an experiment today, not a feature: ProductShape has no readiness command and no check that judges meaning. Its commands supply the structural evidence; the agent does the reading.
 
+## Add formal verification for selected properties
+
+The [PDaC and proof-driven development guide](/formal-verification/) links the accepted research findings, practical steps and an executable reference. It uses released v0.3.0 with external formal tools; no formal profile, comparative superiority or production-readiness claim follows.
+
 ## Who decides what
 
 ProductShape checks structure, links and citations. Agents read the product and the code and ask questions. People decide what the product should be and have the last word.
