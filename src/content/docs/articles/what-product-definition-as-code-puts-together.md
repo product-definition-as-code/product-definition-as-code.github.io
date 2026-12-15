@@ -5,10 +5,10 @@ head:
   - tag: script
     attrs:
       type: application/ld+json
-    content: '{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Where Product Definition as Code comes from", "author": {"@type": "Person", "name": "Juan G. Carmona", "url": "https://jgcarmona.com"}, "datePublished": "2026-08-29", "dateModified": "2026-08-29", "publisher": {"@id": "https://pdac.dev/#org"}, "mainEntityOfPage": "https://pdac.dev/articles/what-product-definition-as-code-puts-together/"}'
+    content: '{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Where Product Definition as Code comes from", "author": {"@type": "Person", "name": "Juan G. Carmona", "url": "https://jgcarmona.com"}, "datePublished": "2026-08-29", "dateModified": "2026-12-15", "publisher": {"@id": "https://pdac.dev/#org"}, "mainEntityOfPage": "https://pdac.dev/articles/what-product-definition-as-code-puts-together/"}'
 ---
 
-*By Juan G. Carmona, 2026-08-29*
+*By Juan G. Carmona, 2026-08-29. Updated 2026-12-15.*
 
 LLMs are industrialising specification drift.
 
@@ -26,13 +26,13 @@ This article is an attribution map: where those mechanics come from, how PDaC us
 
 | PDaC mechanism | Main source |
 | --- | --- |
-| Versioned, readable product files | Git, Markdown, Docs as Code and Requirements as Code |
-| Structured metadata and validation | YAML front matter, JSON Schema and CI quality gates |
+| Versioned, readable product files | Git, Markdown, Docs as Code, Requirements as Code and [Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format) |
+| Structured metadata and validation | OKF's structural conformance rules, YAML front matter, JSON Schema and CI quality gates |
 | Stable identities and typed links | Requirements engineering, configuration identification and model-based traceability |
 | Product vocabulary | Use-case modelling, journey mapping, the Business Rules Approach and Domain-Driven Design |
 | Accepted baselines and explicit Product Changes | Configuration management, change control and pull-request review |
 | Content citations and stale-reference detection | Requirements traceability, suspect-link analysis and content fingerprinting |
-| Derived graphs and impact reports | Directed graphs, generated projections and change-impact analysis |
+| Derived graphs and impact reports | OKF's linked-document graphs, directed graphs, generated projections and change-impact analysis |
 | Bounded context for agents | Context engineering, repository harnesses and human-in-the-loop workflows |
 
 PDaC assembles these sources around an accepted product definition. Delivery still owns delivery specifications, architecture, implementation and verification. When delivery finds a false assumption or a missing decision, it proposes a Product Change. The [PDaC manifesto](/manifesto/) calls this **one-way authority, two-way learning**.
@@ -41,7 +41,11 @@ PDaC assembles these sources around an accepted product definition. Delivery sti
 
 [Git](https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control.html), Markdown and Docs as Code provide history, diffs, review and CI. [YAML front matter](https://yaml.org/spec/1.2.2/) adds machine-readable metadata without turning the document into a proprietary format. [JSON Schema](https://json-schema.org/) makes that metadata checkable.
 
-Each product artefact has a [stable, immutable ID](/spec/identifiers/). Titles and file paths can change without breaking identity. A business rule such as `BR-REFUND-001` remains addressable from other artefacts, delivery specifications and agent instructions.
+I drew direct intellectual and technical inspiration from [OKF's original v0.1 specification](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/ee67a5ca27044ebe7c38385f5b6cffc2305a9c1a/okf/SPEC.md), introduced by [Sam McVeety and Amir Hormati at Google Cloud](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing). It combines structured YAML metadata with human-readable Markdown in Git-native files, supports graphs derived from document links and defines checkable structural conformance. Humans and AI agents can consume the same knowledge without a required tool or SDK.
+
+The original format already included source citations, update logs and an optional `timestamp`. The structured `sources`, `generated`, `verified`, `status` and `stale_after` families, together with deterministic computation attestation, arrived in [v0.2](https://github.com/open-knowledge-format/open-knowledge-format/blob/25461dbcdd5b2f3fc9aef99c19fb7d8a94ef6149/SPEC.md#13-changes-from-v01). [v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/9506f310ed17c4f7c4ec942fb5a4aadce6152629/SPEC.md#13-changes-from-v02) later clarified path resolution, restricted trust tiers to current verification events and added `superseded_by`. Those are subsequent developments in OKF, distinct from the original representation model I am crediting here.
+
+PDaC builds on similar foundations with product-specific contracts: [stable, immutable IDs](/spec/identifiers/) independent of paths, typed relationships with referential integrity, content-based citations, impact analysis and governed semantic changes. OKF identifies concepts by path and deliberately tolerates broken links. In PDaC, a business rule such as `BR-REFUND-001` remains addressable when its title or file path changes, and relationship targets must resolve.
 
 The Markdown is authoritative. Graphs, indexes, diagrams and reports are generated projections. They can be deleted and rebuilt without losing product knowledge.
 
@@ -110,10 +114,11 @@ The operating split is deliberate: deterministic tools validate, AI interprets a
 
 ## Prior art, neighbours and integration targets
 
-The landscape is broad. These products and projects are prior art, competitors, complements or integration targets. They are not necessarily ProductShape dependencies.
+The landscape is broad. These products and projects are prior art, competitors, complements or integration targets. They are not necessarily ProductShape dependencies. The OKF entry credits a direct influence; it makes no claim that PDaC implements OKF or conforms to its specification.
 
 | Area | Examples | Prior art used in PDaC |
 | --- | --- | --- |
+| Portable, file-based knowledge for humans and agents | [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format) | Direct influence: linked Markdown, structured metadata, derived graphs and checkable conformance |
 | Git-native requirements and linked documents | [Doorstop](https://github.com/doorstop-dev/doorstop), [StrictDoc](https://github.com/strictdoc-project/strictdoc), [Sphinx-Needs](https://sphinx-needs.readthedocs.io/) | Plain-text requirements, stable references, validation and generated views |
 | Baselines, reviews and lifecycle governance | [IBM DOORS Next](https://www.ibm.com/docs/en/engineering-lifecycle-management-suite/doors-next/), [Jama Connect](https://help.jamasoftware.com/), [Polarion ALM](https://polarion.plm.automation.siemens.com/) | Baselines, controlled changes, reviews, suspect links and audit history |
 | Cross-tool requirements and traceability | [OpenFastTrace](https://github.com/itsallcode/openfasttrace), [Eclipse Capra](https://projects.eclipse.org/projects/modeling.capra), [TRLC](https://github.com/bmw-software-engineering/trlc) | Typed links across heterogeneous artefacts and deterministic trace validation |
