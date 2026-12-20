@@ -312,9 +312,9 @@ Ten principles follow from these four values. If they match how you build, add y
 
 ## Where this stands today
 
-The current released specification is **PDaC v0.3.0**, serialization `v1alpha2`. ProductShape supports Domain Lifecycles, accountable one-hop Product Changes, pre-write citation forecasts and external Verification Evidence while retaining `v1alpha1`. Published ProductShape 0.26.1 passed all 147 v0.3.0 executable cases with runner 1.1.0 and its trusted operation adapter. See the [official release](https://github.com/product-definition-as-code/spec/releases/tag/v0.3.0) and [reproducible qualification record](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.3.0.md).
+The current released specification is **PDaC v0.5.0**, serialization `v1alpha2`. It keeps the v0.3.0 file format and narrows four knowledge warnings to active artifacts, so draft work no longer raises them. It also defines how optional evidence coverage views count each verification scenario. There is no v0.4.0. ProductShape supports Domain Lifecycles, accountable one-hop Product Changes, pre-write citation forecasts and external Verification Evidence while retaining `v1alpha1`. Published ProductShape 0.27.0 passed all 156 v0.5.0 executable cases with runner 1.1.0 and its trusted operation adapter, and still passes the 147 v0.3.0 cases. See the [official release](https://github.com/product-definition-as-code/spec/releases/tag/v0.5.0) and [reproducible qualification record](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.5.0.md).
 
-It is still an early draft extracted from one working implementation. A second, independent implementation and external pilots are release gates for v1, not assumed achievements, and the [known limits](/known-limits/) page names every gap we know about. Full changes are recorded in the [v0.3.0 changelog](https://github.com/product-definition-as-code/spec/blob/main/CHANGELOG.md).
+It is still an early draft extracted from one working implementation. A second, independent implementation and external pilots are release gates for v1, not assumed achievements, and the [known limits](/known-limits/) page names every gap we know about. Full changes are recorded in the [changelog](https://github.com/product-definition-as-code/spec/blob/main/CHANGELOG.md).
 
 ## Go deeper
 
@@ -328,7 +328,7 @@ It is still an early draft extracted from one working implementation. A second, 
   <a className="pdac-link-card" href="https://github.com/juangcarmona/productshape?utm_source=pdac.dev&utm_medium=site&utm_campaign=proof-productshape">
     <Card title="The reference implementation" icon="github">
       ProductShape, the reference implementation of Product Definition as Code. It
-      supports PDaC v0.3.0 with the `v1alpha2` file format while retaining `v1alpha1`:
+      supports PDaC v0.5.0 and v0.3.0 with the `v1alpha2` file format while retaining `v1alpha1`:
       `npm install -g @prodshape/cli@%PRODSHAPE_VERSION%`.
     </Card>
   </a>
@@ -342,7 +342,7 @@ It is still an early draft extracted from one working implementation. A second, 
 
 ## PDaC with proof-driven development
 
-The completed research leaves v0.3.0 unchanged: current evidence justifies no normative extension, formal profile or v0.4.0 release. It supplies a non-normative executable reference connecting selected product intent, formal contracts, checked code and Product Changes. The failed comparative benefit threshold and limitations remain part of the findings.
+The completed research left v0.3.0 unchanged: current evidence justified no normative extension, formal profile or v0.4.0 release. It supplies a non-normative executable reference connecting selected product intent, formal contracts, checked code and Product Changes. The failed comparative benefit threshold and limitations remain part of the findings.
 
 [Read the accepted findings and integration guide](/formal-verification/). The reference is not production qualification or independent human expert validation.
 

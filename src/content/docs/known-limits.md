@@ -9,12 +9,12 @@ methodology about explicit, inspectable intent should apply the same standard to
 ## Maturity
 
 There is one implementation, ProductShape, and the specification was extracted from it. The
-current ProductShape release supports v0.3.0/v1alpha2 while retaining the
-v0.2.0 contract. Its published 0.26.1 package passes all 147 executable v0.3.0
-cases with the trusted operation adapter and runner 1.1.0. The legacy maintained
+current ProductShape release supports v0.5.0 and v0.3.0 on v1alpha2 while retaining
+the v0.2.0 contract. Its published 0.27.0 package passes all 156 executable v0.5.0
+cases and the 147 v0.3.0 cases with the trusted operation adapter and runner 1.1.0. The legacy maintained
 profile passes 45 cases and 12 digest pins; the immutable v0.2.0 tag has a documented
 diagnostic-field fixture erratum, retained as a 43/44 result. See the
-[exact evidence and limitations](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.3.0.md).
+[exact evidence and limitations](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.5.0.md).
 The published tests are not yet a complete executable form of every normative rule.
 
 Until an independent implementation passes the versioned conformance tests, implementation

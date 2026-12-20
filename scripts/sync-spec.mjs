@@ -335,7 +335,7 @@ for (const file of readdirSync(join(specRepo, 'spec'))) {
     '## Proof',
     '',
     `- [demo.sh](${site}/demo.sh): the three-minute demo as a runnable POSIX script; an agent can execute it in a temporary directory`,
-    `- [PDaC with proof-driven development](${site}/formal-verification/): accepted non-normative findings, practical integration guidance and an executable reference; v0.3.0 unchanged`,
+    `- [PDaC with proof-driven development](${site}/formal-verification/): accepted non-normative findings, practical integration guidance and an executable reference; no v0.4.0 release`,
     `- [Known limits](${site}/known-limits/): what PDaC cannot claim yet, named before anyone has to discover it`,
     '',
     '## Reference',
