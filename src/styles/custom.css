@@ -1,8 +1,8 @@
 /* ============================================================
    PDaC brand tokens (color contract; the brand guide lives in the
    org's private strategy repository)
-   Whiteboard explains, blueprint specifies. One hue per artifact
-   family, everywhere. Color reinforces the prefix, never replaces it.
+   Whiteboard explains, blueprint specifies. One color per artifact
+   kind, the same as in the Product Explorer. Color reinforces the prefix, never replaces it.
    ============================================================ */
 
 :root {
@@ -24,15 +24,22 @@
   --sl-color-accent: #6c8cff;
   --sl-color-accent-high: var(--pdac-ice);
 
-  /* Artifact family colors, lightened for AA contrast on dark */
-  --pdac-act: #57b98a;
-  --pdac-jrn: #7c9bff;
-  --pdac-uc: #b197fc;
-  --pdac-br: #e2b93b;
-  --pdac-term: #f0883e;
-  --pdac-req: #f07a76;
-  --pdac-sb: #5eead4;
+  /* Artifact kind colors: the Product Explorer's dark palette */
+  --pdac-act: #80a9ff;
+  --pdac-jrn: #ab8ffa;
+  --pdac-uc: #4fcb8c;
+  --pdac-br: #f79c50;
+  --pdac-term: #e3b544;
+  --pdac-bc: #43c4da;
+  --pdac-fr: #f27ec2;
+  --pdac-qr: #a9b2c5;
+  --pdac-con: #f7776c;
+  --pdac-sb: #a5d05a;
+  --pdac-lc: #dc8cf7;
   --pdac-chg: var(--pdac-ice);
+
+  /* Starlight's default leaves two kinds just under AA */
+  --sl-color-bg-inline-code: #2e313a;
 }
 
 /* --- Light theme ------------------------------------------- */
@@ -43,15 +50,20 @@
   --sl-color-bg: var(--pdac-paper);
   --sl-color-text: var(--pdac-ink);
 
-  /* Artifact family colors, darkened where needed for AA on paper */
-  --pdac-act: #2f855a;
-  --pdac-jrn: #1d3fbf;
-  --pdac-uc: #6b46c1;
-  --pdac-br: #b7791f;
-  --pdac-term: #c05621;
-  --pdac-req: #c53030;
-  --pdac-sb: #0f766e;
+  /* Artifact kind colors: the Product Explorer's light palette */
+  --pdac-act: #2359b5;
+  --pdac-jrn: #6941c6;
+  --pdac-uc: #18794e;
+  --pdac-br: #b54708;
+  --pdac-term: #8a6100;
+  --pdac-bc: #0b7285;
+  --pdac-fr: #b0287a;
+  --pdac-qr: #56607a;
+  --pdac-con: #b42318;
+  --pdac-sb: #466c10;
+  --pdac-lc: #8a2fb0;
   --pdac-chg: var(--pdac-blueprint-navy);
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
 }
 
 /* --- Header: navy always, light text always ----------------- */
@@ -76,6 +88,13 @@ header.header site-search button[data-open-modal] {
   background-color: rgba(253, 253, 252, 0.08);
   border-color: rgba(202, 220, 252, 0.4);
   color: var(--pdac-ice);
+}
+
+/* Starlight pairs the shortcut's light text with a theme-dependent ground, which
+   disappears in the light theme. The header is navy in both, so fix both. */
+header.header site-search button[data-open-modal] > kbd {
+  background-color: rgba(202, 220, 252, 0.16);
+  color: var(--pdac-paper);
 }
 
 /* --- Header navigation --------------------------------------
@@ -131,238 +150,6 @@ mobile-starlight-toc .display-current {
   color: var(--pdac-ice) !important;
 }
 
-/* Keep the splash hero compact and give its three ideas distinct hierarchy:
-   the three beats of the method, the problem, then what PDaC does about it. */
-.hero .copy {
-  gap: 0.65rem;
-}
-
-.hero .tagline {
-  max-width: 46rem;
-}
-
-/* The headline is three lines by design, so it takes a smaller ramp than
-   Starlight's one-line default and a tight leading that holds them together
-   as one block. The third line is the longest and sets the wrap. */
-.hero h1 {
-  font-size: clamp(2.1rem, calc(1rem + 2.7vw), 3.1rem);
-  line-height: 1.08;
-  text-wrap: balance;
-}
-
-.hero .pdac-hero-line {
-  display: block;
-}
-
-/* The last beat is the one that keeps "once" honest, so it carries the accent
-   rather than repeating the first line's weight. */
-.hero .pdac-hero-line:last-child {
-  color: var(--sl-color-text-accent);
-}
-
-.hero .hero-problem {
-  margin: 0;
-  font-size: var(--sl-text-lg);
-  text-wrap: pretty;
-}
-
-/* Ragged right, not justified: the column is narrow enough that justifying
-   without hyphenation opens rivers of white space, and it is worst at phone
-   widths where the headline already takes four lines. */
-.hero .hero-description {
-  margin: 1rem 0 0;
-  text-wrap: pretty;
-}
-
-/* The three-line headline is taller than the one it replaced, so the mark
-   gives room back above it on the phone layout, where it stacks on top. */
-.hero > img[src*='pdac-mark'] {
-  width: min(44%, 12rem);
-}
-
-/* Make the whole Go deeper card the link. The coloured border is visible at
-   rest, then brightens and grows slightly for mouse and keyboard users. */
-.pdac-link-card {
-  --pdac-card-glow: var(--sl-color-orange);
-  --pdac-card-tint: var(--sl-color-orange-low);
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  border-radius: 0.5rem;
-  outline: none;
-}
-
-.pdac-link-card:nth-child(4n + 2) {
-  --pdac-card-glow: var(--sl-color-purple);
-  --pdac-card-tint: var(--sl-color-purple-low);
-}
-
-.pdac-link-card:nth-child(4n + 3) {
-  --pdac-card-glow: var(--sl-color-green);
-  --pdac-card-tint: var(--sl-color-green-low);
-}
-
-.pdac-link-card:nth-child(4n + 4) {
-  --pdac-card-glow: var(--sl-color-red);
-  --pdac-card-tint: var(--sl-color-red-low);
-}
-
-.pdac-link-card:nth-child(4n + 5) {
-  --pdac-card-glow: var(--sl-color-blue);
-  --pdac-card-tint: var(--sl-color-blue-low);
-}
-
-.pdac-link-card .card {
-  --sl-card-border: var(--pdac-card-glow);
-  --sl-card-bg: var(--pdac-card-tint);
-  height: 100%;
-  cursor: pointer;
-  border-color: color-mix(in srgb, var(--pdac-card-glow) 45%, var(--sl-color-gray-5));
-  box-shadow: 0 0 0.8rem color-mix(in srgb, var(--pdac-card-glow) 12%, transparent);
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
-}
-
-@media (hover: hover) {
-  .pdac-link-card:hover .card {
-    z-index: 1;
-    transform: translateY(-0.2rem) scale(1.015);
-    border-color: var(--pdac-card-glow);
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--pdac-card-glow) 65%, transparent),
-      0 0.65rem 1.6rem color-mix(in srgb, var(--pdac-card-glow) 24%, transparent);
-  }
-}
-
-.pdac-link-card:focus-visible .card {
-  z-index: 1;
-  transform: translateY(-0.2rem) scale(1.015);
-  border-color: var(--pdac-card-glow);
-  box-shadow:
-    0 0 0 3px var(--sl-color-black),
-    0 0 0 5px var(--pdac-card-glow),
-    0 0.65rem 1.6rem color-mix(in srgb, var(--pdac-card-glow) 24%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pdac-link-card .card {
-    transition: none;
-  }
-
-  .pdac-link-card:hover .card,
-  .pdac-link-card:focus-visible .card {
-    transform: none;
-  }
-}
-
-/* The five loop cards are Go deeper cards with their own hue cycle, so they
-   inherit the border, icon chip, hover lift and focus ring from the rules
-   above. Blue defines the blueprint, purple derives, green builds, the
-   Structured Behaviour teal verifies (that card is about Structured
-   Behaviour), and amber evolves, matching the dashed amber feedback path
-   drawn in PDaC-0, 1, 6 and 7. Red stays unused on purpose: no stage of the
-   loop is a failure state. As everywhere else, the colour reinforces the
-   heading and never carries the meaning alone. */
-.pdac-link-card.pdac-loop-card:nth-child(1) {
-  --pdac-card-glow: var(--sl-color-blue);
-  --pdac-card-tint: var(--sl-color-blue-low);
-}
-
-.pdac-link-card.pdac-loop-card:nth-child(2) {
-  --pdac-card-glow: var(--sl-color-purple);
-  --pdac-card-tint: var(--sl-color-purple-low);
-}
-
-.pdac-link-card.pdac-loop-card:nth-child(3) {
-  --pdac-card-glow: var(--sl-color-green);
-  --pdac-card-tint: var(--sl-color-green-low);
-}
-
-.pdac-link-card.pdac-loop-card:nth-child(4) {
-  --pdac-card-glow: var(--pdac-sb);
-  --pdac-card-tint: color-mix(in srgb, var(--pdac-sb) 22%, transparent);
-}
-
-.pdac-link-card.pdac-loop-card:nth-child(5) {
-  --pdac-card-glow: var(--sl-color-orange);
-  --pdac-card-tint: var(--sl-color-orange-low);
-}
-
-/* --- The three beats -----------------------------------------
-   Define, build, change: the spine the headline states and the five-stage
-   loop below expands. One column on small screens so the beats read in
-   order, three side by side once there is room. The beat colours match the
-   loop cards they group: Define blue, Build green, Change orange.
-   The margin resets beat Starlight's markdown sibling spacing, which would
-   otherwise push the second and third beat down inside their grid cells. */
-.sl-markdown-content .pdac-spine {
-  display: grid;
-  gap: 1rem;
-  margin-block: 1.75rem;
-}
-
-.pdac-spine .pdac-beat {
-  margin-top: 0;
-  border-inline-start: 3px solid var(--pdac-beat-glow);
-  border-radius: 0.25rem;
-  background: linear-gradient(to right, var(--pdac-beat-tint), transparent 70%);
-  padding: 0.7rem 1rem;
-}
-
-/* The -high variants, not the plain hues: the plain hue carries the border
-   and the tint, where it is a background, and it drops to about 1.7:1 as
-   text in one theme or the other. The -high pair stays above 7:1 in both. */
-.pdac-spine .pdac-beat-name {
-  margin: 0;
-  color: var(--pdac-beat-text);
-  font-size: var(--sl-text-xl);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.pdac-spine .pdac-beat-question {
-  margin: 0.2rem 0 0;
-  text-wrap: pretty;
-}
-
-.pdac-beat-define {
-  --pdac-beat-glow: var(--sl-color-blue);
-  --pdac-beat-tint: var(--sl-color-blue-low);
-  --pdac-beat-text: var(--sl-color-blue-high);
-}
-
-.pdac-beat-build {
-  --pdac-beat-glow: var(--sl-color-green);
-  --pdac-beat-tint: var(--sl-color-green-low);
-  --pdac-beat-text: var(--sl-color-green-high);
-}
-
-.pdac-beat-change {
-  --pdac-beat-glow: var(--sl-color-orange);
-  --pdac-beat-tint: var(--sl-color-orange-low);
-  --pdac-beat-text: var(--sl-color-orange-high);
-}
-
-@media (min-width: 50rem) {
-  .sl-markdown-content .pdac-spine {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 50rem) {
-  .hero {
-    grid-template-columns: minmax(0, 3fr) minmax(12rem, 1fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    padding-block: clamp(2.5rem, 6vh, 4.5rem);
-  }
-
-  .hero > img[src*='pdac-mark'] {
-    width: min(100%, 18rem);
-  }
-}
-
 /* Below Starlight's sidebar breakpoint the nav takes a second row, so the bar
    grows. Everything that positions against the header derives from
    --sl-nav-height, so raising it is enough; the logo is capped because
@@ -390,7 +177,7 @@ mobile-starlight-toc .display-current {
 }
 
 /* --- Diagrams -------------------------------------------------
-   The figures are drawn on Paper and carry the artifact family colors.
+   The figures are drawn on Paper and carry the artifact kind colors.
    They are never inverted in dark mode: inversion would break the color
    contract below. Instead the light ground is framed so it reads as a
    deliberate card rather than a bleed. */
@@ -413,25 +200,6 @@ mobile-starlight-toc .display-current {
   color: var(--sl-color-gray-3);
 }
 
-/* --- The demo video --------------------------------------------
-   Same frames as the GIF, a tenth of its weight. Framed like the
-   diagrams so the navy terminal reads as a deliberate card. */
-.pdac-demo-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
-}
-
-/* --- The manifesto values on the homepage ---------------------
-   Four value pairs quoted verbatim from MANIFESTO.md. Slightly larger
-   than body text so they read as a statement, not a list. */
-.pdac-values p {
-  font-size: var(--sl-text-lg);
-  margin-block: 0.4rem;
-}
-
 /* --- The color contract: artifact IDs ------------------------
    Applied by scripts/rehype-pdac-ids.mjs to inline code matching
    an artifact ID or prefix. Monospace and the visible prefix stay
@@ -445,6 +213,59 @@ mobile-starlight-toc .display-current {
 .pdac-uc   { --pdac-fam: var(--pdac-uc); }
 .pdac-br   { --pdac-fam: var(--pdac-br); }
 .pdac-term { --pdac-fam: var(--pdac-term); }
-.pdac-req  { --pdac-fam: var(--pdac-req); }
+.pdac-bc   { --pdac-fam: var(--pdac-bc); }
+.pdac-fr   { --pdac-fam: var(--pdac-fr); }
+.pdac-qr   { --pdac-fam: var(--pdac-qr); }
+.pdac-con  { --pdac-fam: var(--pdac-con); }
 .pdac-sb   { --pdac-fam: var(--pdac-sb); }
+.pdac-lc   { --pdac-fam: var(--pdac-lc); }
 .pdac-chg  { --pdac-fam: var(--pdac-chg); }
+
+/* --- Homepage sections -----------------------------------------
+   The opening and the refund example carry their own scoped styles in
+   src/components/home. */
+[data-has-hero] .sl-markdown-content > :is(h2, .sl-heading-wrapper.level-h2):not(:first-child) { margin-top: clamp(3rem, 5vw, 4.25rem); }
+[data-has-hero] .sl-markdown-content > :is(p, ul, ol):not(.not-content) { max-width: 46rem; }
+.sl-markdown-content .pdac-values { display: grid; gap: 1.25rem; }
+.sl-markdown-content .pdac-values > p { margin: 0; max-width: none; }
+@media (min-width: 50rem) { .pdac-values { grid-template-columns: 1fr 1fr; } }
+[data-has-hero] .sl-markdown-content .sl-heading-wrapper.level-h2 > h2 { max-width: 24ch; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+[data-has-hero] .sl-markdown-content :is(.pdac-verbs, .pdac-pair, .pdac-limits) { margin-top: 1.25rem; }
+/* The five verbs. Each icon is a mask, so it takes the heading's colour in both themes. */
+.sl-markdown-content .pdac-verbs > * { margin: 0; }
+.pdac-verbs h3 { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; color: var(--sl-color-text-accent) !important; }
+.pdac-verbs h3::before { content: ''; flex: none; width: 1.5rem; height: 1.5rem; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+#decide { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21a7 7 0 0 1 12-5M15 19l2.5 2.5L22 16'/%3E%3C/svg%3E"); }
+#relate { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='12' r='3'/%3E%3Ccircle cx='19' cy='5' r='3'/%3E%3Ccircle cx='19' cy='19' r='3'/%3E%3Cpath d='M8 11l8-5M8 13l8 5'/%3E%3C/svg%3E"); }
+#version { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5' r='3'/%3E%3Ccircle cx='6' cy='19' r='3'/%3E%3Ccircle cx='18' cy='8' r='3'/%3E%3Cpath d='M6 8v8M18 11c0 4-6 3-10 6'/%3E%3C/svg%3E"); }
+#cite { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17c3 0 5-2 5-6V6H3v6h6M14 17c3 0 5-2 5-6V6h-6v6h6'/%3E%3C/svg%3E"); }
+#check { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H5v18h14V8zM14 3v5h5M9 14l2.5 2.5L16 12'/%3E%3C/svg%3E"); }
+.pdac-verbs > p { padding: 0.25rem 0 1.25rem; line-height: 1.55; }
+@media (min-width: 50rem) {
+  .pdac-verbs { display: grid; grid-template-columns: 11rem 1fr; }
+  .sl-markdown-content .pdac-verbs > * { padding-block: 0.8rem; border-top: 1px solid var(--sl-color-gray-5); }
+}
+.sl-markdown-content .pdac-pair { display: grid; gap: 1rem 2.5rem; margin-bottom: 1.5rem; }
+.sl-markdown-content .pdac-pair > p { margin: 0; line-height: 1.65; }
+.sl-markdown-content .pdac-pair > p:first-child { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem); font-weight: 600; line-height: 1.35; color: var(--sl-color-white); }
+@media (min-width: 50rem) {
+  .pdac-pair { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pdac-pair > p:first-child { grid-column: 1 / -1; }
+}
+.sl-markdown-content .pdac-limits ul { display: grid; gap: 0; max-width: 52rem; margin: 0; padding: 0; list-style: none; }
+.sl-markdown-content .pdac-limits li { margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--sl-color-gray-5); line-height: 1.6; }
+.pdac-limits li:first-child { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem); }
+.sl-markdown-content .pdac-next { display: grid; gap: 2.25rem; margin-top: clamp(3rem, 5vw, 4.25rem); padding-top: 2rem; border-top: 3px solid var(--sl-color-text-accent); }
+.sl-markdown-content .pdac-next > div { margin: 0; }
+[data-has-hero] .sl-markdown-content .pdac-next .sl-heading-wrapper.level-h2 { margin-top: 0; }
+[data-has-hero] .sl-markdown-content .pdac-next .sl-heading-wrapper.level-h2 > h2 { font-size: 1.75rem; }
+@media (min-width: 60rem) { .pdac-next { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+[data-has-hero] .sl-markdown-content > p:has(> img) { max-width: none !important; }
+
+/* --- Buttons have square corners, everywhere ------------------- */
+.sl-link-button,
+button,
+header.header site-search button[data-open-modal],
+header.header site-search button[data-open-modal] > kbd {
+  border-radius: 0 !important;
+}

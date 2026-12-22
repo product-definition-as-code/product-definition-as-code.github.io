@@ -169,6 +169,8 @@ export default defineConfig({
         // sidebar, so the header is overridden to add one. The override still
         // renders the stock SiteTitle, Search, SocialIcons and ThemeSelect.
         Header: './src/components/Header.astro',
+        // The homepage has its own opening; other pages keep the stock hero.
+        Hero: './src/components/Hero.astro',
       },
       customCss: ['./src/styles/custom.css'],
     }),

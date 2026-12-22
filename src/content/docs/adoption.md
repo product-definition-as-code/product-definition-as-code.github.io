@@ -5,7 +5,7 @@ description: PDaC is a method you can fit to the way you already work. Start wit
 
 Product Definition as Code (PDaC) is a method, not a tool. It fits whatever you already use: a backlog, an SDD framework such as OpenSpec or Spec Kit, or a coding agent on its own.
 
-The idea is small, and it has three beats. **Define once**: write down what the product means, in small Markdown files people and agents can both read. **Build from it**: let tickets, specs and prompts point at those files instead of restating them. **Change without losing track**: move a decision in one place, then find every document that relied on the old wording.
+The idea is small, and it has three beats. **Define once**: write down what the product means, in small Markdown files people and agents can both read. **Build from it**: let tickets, specs and prompts point at those files instead of restating them. **Change without losing track**: move a decision in one place, then find every document that cites it.
 
 You do not have to describe the whole product, or install anything to try it: every kind of file has a [copy-paste template](/templates/). [ProductShape](https://github.com/juangcarmona/productshape) is the reference implementation, and it is optional.
 

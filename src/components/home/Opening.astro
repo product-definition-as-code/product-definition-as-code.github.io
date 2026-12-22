@@ -1,0 +1,38 @@
+---
+// The homepage opening. The words come from the frontmatter of index.mdx.
+import { LinkButton } from '@astrojs/starlight/components';
+const { title, tagline } = Astro.locals.starlightRoute.entry.data.hero!;
+---
+
+<div class="opening">
+  <p class="kicker">Product governance</p>
+  <h1 id="_top" data-page-title>{title!.split(/(?<=\.) /).map((line) => <span>{line} </span>)}</h1>
+  <div class="under">
+    <div>
+      <p class="lead">{tagline}</p>
+      <p class="actions">
+        <LinkButton href="/adoption/" icon="right-arrow">Adopt PDaC in your SDLC</LinkButton>
+        <LinkButton href="/manifesto/" variant="secondary" icon="open-book">Read the manifesto</LinkButton>
+      </p>
+    </div>
+    <div class="why">
+      <p>Writing code has become fast and cheap, so more of the risk now sits in the decisions behind it: what the product should do, and whether everyone building it has read the same answer.</p>
+      <p><strong>An agent that writes code in minutes amplifies whatever understanding it is given, including none.</strong></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .opening { padding-block: clamp(1rem, 3vh, 2.25rem) clamp(1.75rem, 3vw, 2.5rem); }
+  p { margin: 0; }
+  .kicker { font-size: 1.125rem; font-weight: 600; color: var(--sl-color-text-accent); }
+  h1 { margin: 0.75rem 0 0; font-size: min(clamp(2.4rem, 0.9rem + 4.4vw, 4.7rem), 13.5vw); font-weight: 700; line-height: 1.02; letter-spacing: -0.035em; color: var(--sl-color-white); }
+  h1 span { display: block; text-wrap: balance; }
+  :global([data-theme='light']) h1 { color: var(--pdac-blueprint-deep); }
+  .under { display: grid; gap: 2rem clamp(2.5rem, 6vw, 5rem); margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .lead { font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem); line-height: 1.45; color: var(--sl-color-white); text-wrap: pretty; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .why { display: grid; align-content: start; gap: 1rem; font-size: 1.0625rem; line-height: 1.6; color: var(--sl-color-gray-2); }
+  .why strong { color: var(--sl-color-white); }
+  @media (min-width: 50rem) { .under { grid-template-columns: 1.1fr 1fr; } }
+</style>

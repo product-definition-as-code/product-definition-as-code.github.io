@@ -4,348 +4,124 @@ title: Define once. Build from it. Change without losing track.
 # also the share-preview text: keep it between 100 and 160 characters.
 description: Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating.
 template: splash
+# Rendered by src/components/home/Opening.astro, through the Hero override. The
+# tagline is the canonical one-line definition, verbatim. Do not paraphrase it.
 hero:
-  # Three lines, one per beat of the method. The same three beats structure the
-  # loop section below and the adoption page, so a reader meets one shape twice
-  # rather than two vocabularies once. Starlight renders the title with set:html,
-  # so the spans are real markup; src/styles/custom.css lays them out.
-  title: |
-    <span class="pdac-hero-line">Define once.</span>
-    <span class="pdac-hero-line">Build from it.</span>
-    <span class="pdac-hero-line">Change without losing track.</span>
-  # The problem comes first, in plain English. PDaC is named only after it, and
-  # the sentence that names it is the canonical PDaC one-line definition,
-  # verbatim from the spec repository's README (canonical-pdac-definition
-  # markers). Do not paraphrase it, and do not add a second definition above it.
-  tagline: |
-    <p class="hero-problem">Product decisions get copied into tickets, specs, prompts and documentation. Each copy can say something slightly different, and when the product changes some of the copies get left behind.</p>
-    <p class="hero-description">Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating. Those decisions get one home, and when it changes, one command flags every spec, ticket and prompt that relied on the old wording.</p>
-  image:
-    file: ../../assets/pdac-mark.svg
-    alt: The PDaC node and link mark
-  actions:
-    - text: Adopt PDaC in your SDLC
-      link: /adoption/
-      icon: right-arrow
-    # The second action serves the manifesto funnel; the demo keeps its anchor
-    # for inbound links and is reachable inside the story below.
-    - text: Read the manifesto
-      link: /manifesto/
-      icon: open-book
-      variant: minimal
+  title: Define once. Build from it. Change without losing track.
+  tagline: Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating.
 ---
 
-import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
-
-## One rule, three wordings
-
-Run this on any repository that has been doing Spec-Driven Development for a few weeks:
-
-```console
-$ grep -rn -i "refund" openspec/specs
-billing/spec.md:4:  Refunds are issued for purchases made in the last 30 days.
-checkout/spec.md:4: Customers can request a refund within 30 days of delivery.
-support/spec.md:4:  If the order is less than a month old, offer a refund.
-```
-
-Three specs, three wordings, two meanings: 30 days from *purchase* is not 30 days from *delivery*. Nobody decided that fork. An agent paraphrased it into existence and no human caught it, because specs are words only agents read. PDaC applies the oldest rule in engineering: don't repeat yourself.
-
-**Define the rule once.** One small versioned file with an ID, in one agreed place:
-
-```markdown
----
-id: BR-REFUND-001
-type: business-rule
-title: Refund window
-status: active
----
-
-## Rule
-
-Refunds are accepted within 30 days of delivery.
-```
-
-Every spec, ticket and prompt then points at `BR-REFUND-001` instead of restating it. Nothing is left to fork, the specs get shorter, and no tool is needed to get this far.
-
-## Define, build, change
-
-The method is three beats, and defining one rule is the smallest slice of the first:
-
-<div className="pdac-spine">
-  <div className="pdac-beat pdac-beat-define">
-    <p className="pdac-beat-name">Define</p>
-    <p className="pdac-beat-question">What are we building?</p>
-  </div>
-  <div className="pdac-beat pdac-beat-build">
-    <p className="pdac-beat-name">Build</p>
-    <p className="pdac-beat-question">Turn the definition into delivery work.</p>
-  </div>
-  <div className="pdac-beat pdac-beat-change">
-    <p className="pdac-beat-name">Change</p>
-    <p className="pdac-beat-question">Evolve it, and find what the change affects.</p>
-  </div>
-</div>
-
-Once means one home for a decision, not one revision: the third beat is what keeps the first honest. The middle beat carries three stages, so the loop reads as five. Anything marked next is open backlog, not shipped product.
-
-<CardGrid>
-  <a className="pdac-link-card pdac-loop-card" href="/spec/artifacts/">
-    <Card title="Define" icon="document">
-      Actors, journeys, use cases, business rules, domain terms and requirements: small Markdown files with stable IDs and one agreed shape each. A tool can check the shape without judging the content.
-    </Card>
-  </a>
-  <a className="pdac-link-card pdac-loop-card" href="/adoption/#let-agents-read-meaning-and-tools-check-structure">
-    <Card title="Derive" icon="notes">
-      Requirements stay connected to the rules and use cases behind them, so an agent is briefed with only the part of the product that matters. Next: a packaged selection-to-briefing step.
-    </Card>
-  </a>
-  <a className="pdac-link-card pdac-loop-card" href="/adoption/#where-to-start-depending-on-what-you-have">
-    <Card title="Build" icon="laptop">
-      Whatever builds, builds: an SDD framework, a coding agent, or a team working from the backlog, all reading the same definition instead of restating it. Delivery owns implementation; the definition owns meaning.
-    </Card>
-  </a>
-  <a className="pdac-link-card pdac-loop-card" href="/spec/artifacts/#structured-behaviour-structured-behaviour-sb-">
-    <Card title="Verify" icon="approve-check-circle">
-      Structured Behaviour records given, when and then clauses as accepted intent with its own ID and digest, so tests cite the exact behaviour they verify. Next: projection into test syntax such as Gherkin, and coverage reporting.
-    </Card>
-  </a>
-  <a className="pdac-link-card pdac-loop-card" href="/spec/product-changes/">
-    <Card title="Evolve" icon="code-branch">
-      Meaning changes through one mechanism: a Product Change, proposed, reviewed and accepted by a person.
-    </Card>
-  </a>
-</CardGrid>
-
-You do not have to adopt all of it. Write it down, agree how it changes, make it checkable: three doors, in whichever order the failure in front of you demands. [Start with one product decision and one real delivery item](/adoption/).
-
-## What PDaC is, and where it stops
-
-{/* Canonical PDaC definition, one-line and paragraph, verbatim from the spec
-    repository's README (canonical-pdac-definition markers). Do not paraphrase
-    or edit here. */}
-
-Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating.
-
-The definition lives in small, related Markdown files: actors, journeys, use cases, business rules, domain terms and requirements. Together they form a validated product graph that humans and AI agents can read alike. It changes only through an explicit Product Change, reviewed and accepted by a human. Consumer documents such as SDD specs, tasks and agent prompts cite the exact product text they rely on by stable ID and content digest. When cited text changes, tools flag every recorded citation for review, so documentation drift is detected instead of remaining silent. Deterministic tools check structure and references, never truth. People decide what is true and what should change.
-
-And there it stops. Spec-Driven Development tools own one implementation increment; PDaC owns the accepted product intent that outlives every spec. What delivery learns flows back as evidence and proposed Product Changes: one-way authority, two-way learning.
-
-![Two zones. On the left, product thinking: what the product means, holding the accepted product definition, versioned, related and reviewable. On the right, software delivery: how the product is built, holding SDD specs, AI agents, developers, backlog and code. An arrow labelled "cited by" runs from the definition to delivery, and a dashed amber arrow returns, labelled "delivery evidence reveals new product questions or changes".](/diagrams/pdac-0-one-minute-map.png)
-
-_PDaC-0, the one-minute map. [Eight more diagrams](/diagrams/) cover the boundary, the model, change, citation and verification._
-
-## See the checks run (3 minutes)
-
-Pointing a spec at `BR-REFUND-001` stops the fork. Recording which version of the rule it relied on makes the dependency checkable, which teams tend to reach once the definition has settled. The recording tells one story:
-
-1. **Act 1: the rule is restated.** Three specs describe the same refund rule three different ways.
-2. **Act 2: the rule is defined once.** Each spec replaces its copy with a citation carrying the rule's stable ID and content digest.
-3. **Act 3: the rule changes.** `prodshape citations verify` flags every citation that now needs review.
-
-<video
-  className="pdac-demo-video"
-  autoplay
-  muted
-  loop
-  playsinline
-  controls
-  preload="metadata"
-  poster="/pdac-demo-poster.png"
-  aria-label="Terminal recording. grep shows three specs paraphrasing one refund rule three different ways. The rule is defined once as BR-REFUND-001 in a small Markdown file. Each spec cites it by ID and content digest; verification reports three current citations. The rule changes from 30 to 14 days, and verification reports three stale citations with PRODUCT061 warnings naming each file and line."
->
-  <source src="/pdac-demo.webm" type="video/webm" />
-  <source src="/pdac-demo.mp4" type="video/mp4" />
-  <img src="/pdac-demo.gif" alt="Terminal recording. grep shows three specs paraphrasing one refund rule three different ways. The rule is defined once as BR-REFUND-001 in a small Markdown file. Each spec cites it by ID and content digest; verification reports three current citations. The rule changes from 30 to 14 days, and verification reports three stale citations with PRODUCT061 warnings naming each file and line." />
-</video>
-
-Real output, not an animation: the end card names the CLI version it captured. Here is the same story in three commands.
-
-**1. Every spec cites the rule instead of restating it.** `prodshape cite` emits the reference, carrying a content digest of the rule at the moment it was cited:
-
-```markdown
-## Returns
-Refunds follow BR-REFUND-001. {pdac:cite id="BR-REFUND-001" digest="sha256:b5c58067…"}
-```
-
-**2. The rule changes.** A governed repository moves the accepted definition only through a Product Change; this sandbox edits the file directly to trigger drift quickly. The catch works the same either way, by file and line, with no grep:
-
-```console
-$ prodshape citations verify
-stale  BR-REFUND-001  openspec/specs/billing/spec.md:4
-stale  BR-REFUND-001  openspec/specs/checkout/spec.md:4
-stale  BR-REFUND-001  openspec/specs/support/spec.md:4
-warning PRODUCT061 openspec/specs/billing/spec.md [BR-REFUND-001]: Citation of 'BR-REFUND-001' is stale: canonical content changed since the citation was recorded
-3 citation(s): 0 current, 3 stale, 0 tampered, 0 unresolved
-```
-
-Put that command in CI and stale product knowledge stops being invisible. PDaC does not rewrite the specs for you: every citation reports `current`, `stale`, `tampered` or `unresolved`, and a person reviews each flag. The full rules are in the [Citation Contract](/spec/citation-contract/).
-
-**3. The whole script.** Verified against `@prodshape/cli@%PRODSHAPE_VERSION%` and served at [pdac.dev/demo.sh](/demo.sh). A non-governed sandbox: it runs in a temporary directory via `npx`, with no global install and no git.
-
-<details>
-<summary>The whole demo, copy-paste (3 minutes)</summary>
-
-```bash
-cd "$(mktemp -d)"
-npm init -y >/dev/null 2>&1
-npm install --save-dev --save-exact @prodshape/cli@%PRODSHAPE_VERSION%
-prodshape() { npx --no-install prodshape "$@"; }
-
-mkdir -p .product
-printf 'version: v1alpha2\n' > .product/config.yaml
-
-mkdir -p docs/product/model/business-rules openspec/specs/checkout openspec/specs/billing openspec/specs/support
-
-# ACT 1: the same rule, restated by agents in three specs, three wordings
-cat > openspec/specs/checkout/spec.md <<'EOF'
-# Checkout
-
-## Returns
-Customers can request a refund within 30 days of delivery.
-EOF
-cat > openspec/specs/billing/spec.md <<'EOF'
-# Billing
-
-## Credits
-Refunds are issued for purchases made in the last 30 days.
-EOF
-cat > openspec/specs/support/spec.md <<'EOF'
-# Support playbook
-
-## Refunds
-If the order is less than a month old, offer a refund.
-EOF
-
-grep -rn -i "refund" openspec/specs
-# purchase vs delivery vs "a month": nobody decided that fork
-
-# ACT 2: define once, cite everywhere
-cat > docs/product/model/business-rules/br-refund-001.md <<'EOF'
----
-id: BR-REFUND-001
-type: business-rule
-title: Refund window
-status: active
----
-
-## Rule
-
-Refunds are accepted within 30 days of delivery.
-
-## Rationale
-
-Customers need a predictable window; finance needs a bounded liability.
-
-## Examples
-
-A delivery on March 1 may be refunded through March 31.
-
-## Exceptions
-
-None.
-EOF
-
-CITE=$(prodshape cite --id BR-REFUND-001 \
-  --file docs/product/model/business-rules/br-refund-001.md --form inline)
-
-cat > openspec/specs/checkout/spec.md <<EOF
-# Checkout
-
-## Returns
-Refunds follow BR-REFUND-001. $CITE
-EOF
-cat > openspec/specs/billing/spec.md <<EOF
-# Billing
-
-## Credits
-Refund eligibility is BR-REFUND-001. $CITE
-EOF
-cat > openspec/specs/support/spec.md <<EOF
-# Support playbook
-
-## Refunds
-Apply BR-REFUND-001 as written. $CITE
-EOF
-
-prodshape citations verify
-# current x3: every spec agrees with the rule
-
-# ACT 3: the rule changes (sandbox shortcut: a direct edit; a governed repository uses a Product Change)
-node --input-type=module -e "
-  import { readFileSync, writeFileSync } from 'node:fs';
-  const p = 'docs/product/model/business-rules/br-refund-001.md';
-  writeFileSync(p, readFileSync(p,'utf8').replace('30 days','14 days'));
-"
-
-prodshape citations verify
-# stale x3: every citing spec, file:line. No grep.
-```
-
-On Windows, run it in Git Bash or WSL; the heredocs above are POSIX-shell constructs.
-
-</details>
-
-One rule is a small slice of a product. To see a whole model, [explore an example product](/example/): a small shop whose model includes `BR-REFUND-001`, as a page you can browse.
-
-For a real repository, choose the [PDaC adoption path](/adoption/) that matches how your team delivers software.
-
-## What we value
-
-{/* The four value pairs are verbatim from the spec repository's MANIFESTO.md.
-    Do not paraphrase here; change them there first. */}
+import { LinkButton } from '@astrojs/starlight/components';
+import RefundRule from '../../components/home/RefundRule.astro';
+
+{/* Six sections, the opening included: what product governance is for, how it
+    works, one example, why it is not waterfall, where it stops, what to do next.
+    The four value diagrams carry the manifesto's four lines as their titles. */}
 
 <div className="pdac-values">
 
-**A defined product** over a queue of tickets.
+![A defined product over a queue of tickets. On the left, a customer, a journey, a use case, a business rule and an example, connected by arrows, with a green tick. A "vs" badge separates it from the right side, in grey: five separate tickets.](/diagrams/pdac-9-defined-product.png)
 
-**Explicit change** over casual edits.
+![Explicit change over casual edits. On the left, a rule of 30 days goes through a Product Change that records what changes, why (too many late returns) and who accepted it, and becomes 14 days. On the right, in grey, a page where 30 was crossed out by hand, with the question: who, why?](/diagrams/pdac-10-explicit-change.png)
 
-**Typed relationships** over organized documents.
+![Typed relationships over organized documents. On the left, a refund rule applies to a use case, uses a term and is illustrated by an example. On the right, in grey, tidy folders of files with no links between them.](/diagrams/pdac-11-typed-relationships.png)
 
-**Human judgment** over machine confidence.
+![Human judgment over machine confidence. On the left, the tool checks, the agent proposes and a person decides. On the right, in grey, a gauge that says 98% sure.](/diagrams/pdac-12-human-judgment.png)
 
 </div>
 
-Ten principles follow from these four values. If they match how you build, add your name.
+## How it works
 
-<LinkButton href="/manifesto/" icon="pen" data-goatcounter-click="manifesto-cta">Read and sign the manifesto</LinkButton>
+<div className="pdac-verbs">
 
-## Where this stands today
+### Decide
 
-The current released specification is **PDaC v0.5.0**, serialization `v1alpha2`. It keeps the v0.3.0 file format and narrows four knowledge warnings to active artifacts, so draft work no longer raises them. It also defines how optional evidence coverage views count each verification scenario. There is no v0.4.0. ProductShape supports Domain Lifecycles, accountable one-hop Product Changes, pre-write citation forecasts and external Verification Evidence while retaining `v1alpha1`. Published ProductShape 0.27.0 passed all 156 v0.5.0 executable cases with runner 1.1.0 and its trusted operation adapter, and still passes the 147 v0.3.0 cases. See the [official release](https://github.com/product-definition-as-code/spec/releases/tag/v0.5.0) and [reproducible qualification record](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.5.0.md).
+To change the definition you open a Product Change. It says what should change and why, and it stays a proposal until a person accepts it in review.
 
-It is still an early draft extracted from one working implementation. A second, independent implementation and external pilots are release gates for v1, not assumed achievements, and the [known limits](/known-limits/) page names every gap we know about. Full changes are recorded in the [changelog](https://github.com/product-definition-as-code/spec/blob/main/CHANGELOG.md).
+### Relate
 
-## Go deeper
+Each artifact names the others it depends on and how: this rule applies to that use case. A tool can follow those links to show what a change may affect.
 
-<CardGrid stagger>
-  <a className="pdac-link-card" href="/articles/">
-    <Card title="Articles" icon="pen">
-      The problem behind PDaC, where the method comes from, and the layer above
-      Spec Kit. One argument per article, primary sources only.
-    </Card>
-  </a>
-  <a className="pdac-link-card" href="https://github.com/juangcarmona/productshape?utm_source=pdac.dev&utm_medium=site&utm_campaign=proof-productshape">
-    <Card title="The reference implementation" icon="github">
-      ProductShape, the reference implementation of Product Definition as Code. It
-      supports PDaC v0.5.0 and v0.3.0 with the `v1alpha2` file format while retaining `v1alpha1`:
-      `npm install -g @prodshape/cli@%PRODSHAPE_VERSION%`.
-    </Card>
-  </a>
-  <a className="pdac-link-card" href="https://github.com/product-definition-as-code/spec/blob/main/IMPLEMENTATIONS.md?utm_source=pdac.dev&utm_medium=site&utm_campaign=build-implementation">
-    <Card title="Build an implementation" icon="puzzle">
-      The spec is implementation-independent by design and wants more than one.
-      Read the conformance and listing criteria.
-    </Card>
-  </a>
-</CardGrid>
+### Version
 
-## PDaC with proof-driven development
+The definition is Markdown in a git repository. You review a change as a diff, and the history shows how each rule got to where it is.
 
-The completed research left v0.3.0 unchanged: current evidence justified no normative extension, formal profile or v0.4.0 release. It supplies a non-normative executable reference connecting selected product intent, formal contracts, checked code and Product Changes. The failed comparative benefit threshold and limitations remain part of the findings.
+### Cite
 
-[Read the accepted findings and integration guide](/formal-verification/). The reference is not production qualification or independent human expert validation.
+A spec, a task or an agent prompt points to a rule by its ID and records a digest of the text it relied on.
 
-## Where it comes from
+### Check
 
-PDaC was introduced in [Product Definition as Code for the AI-SDLC](https://jgcarmona.com/en/product-definition-as-code/?utm_source=pdac.dev&utm_medium=site&utm_campaign=origin-blog-post) (July 2026) and extracted into an open specification.
+When that text changes, the digest no longer matches and the tool marks the citation for review. It only compares text, so it cannot tell you whether the rule is a good one.
+
+</div>
+
+## One rule, three wordings
+
+<span id="see-the-checks-run-3-minutes"></span>
+
+<RefundRule />
+
+You can also [browse the example shop](/example/shop/), which has a whole product definition behind it.
+
+## Why this is not waterfall
+
+<div className="pdac-pair">
+
+You can start building long before the definition is complete.
+
+Begin with the rule your current ticket needs. There is a [template](/templates/) for each kind of file, and you can try it without installing anything. The definition can change in the same pull request as the code or in one of its own.
+
+Building will teach you things about the product. They come back as a proposed Product Change, and a person decides whether to accept it.
+
+What you do not know yet stays written down as an open question until a person answers it.
+
+</div>
+
+![Two timelines. Product thinking starts first and runs the full width, from accepted intent to a definition that evolves. Software delivery starts later and cites the accepted intent. New evidence, a false assumption, an uncovered case or a required product decision goes back up as a proposed Product Change.](/diagrams/pdac-7-definition-ahead-of-implementation.png)
+
+## Where it stops
+
+<div className="pdac-limits">
+
+- **A definition can pass every check and still describe the wrong product.**
+- A `current` citation means the rule still says what it said when it was cited. The spec, the ticket or the code may contradict it anyway.
+- You still need interviews, research and experiments. PDaC records the decisions you take from them.
+- The files live in your repository, so protecting the main branch is up to you.
+- It is early. The current released specification is **PDaC v0.5.0**, serialization `v1alpha2`, a draft extracted from one working implementation. There is one listed adopter.
+
+</div>
+
+The [known limits](/known-limits/) page has the rest.
+
+<div className="pdac-next">
+<div>
+
+## Adopt it
+
+Pick a decision people keep repeating, or keep getting slightly wrong. Write it down once, give it an ID and cite it from one real ticket. You can stop there and see whether it helps.
+
+<LinkButton href="/adoption/" icon="right-arrow">Adopt PDaC in your SDLC</LinkButton>
+
+</div>
+<div>
+
+## Challenge it
+
+The specification is open for comment, and I would like to hear where you disagree. Open an issue, or an RFC if you can name the normative text you would change.
+
+<LinkButton href="https://github.com/product-definition-as-code/spec/issues" variant="secondary" icon="external">Open an issue</LinkButton>
+
+</div>
+<div>
+
+## Build it with me
+
+I want this specification to have more than one implementation. If you are building one, open an issue and tell me.
+
+You can also sign the manifesto if you agree with its values and principles. That commits neither you, nor your employer, nor your projects to anything else.
+
+<LinkButton href="/manifesto/" variant="secondary" icon="open-book">Read and sign the manifesto</LinkButton>
+
+</div>
+</div>

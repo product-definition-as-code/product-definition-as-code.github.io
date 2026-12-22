@@ -44,6 +44,8 @@ jobs:
       - name: execute the public quickstart against the published package
         run: bash public/demo.sh
       - run: npx astro build
+      - name: fail on a broken internal link before publishing
+        run: node scripts/check-links.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

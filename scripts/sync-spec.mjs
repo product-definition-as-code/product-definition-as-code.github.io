@@ -50,6 +50,11 @@ function transform(md, { slugBase, label }) {
   md = md.replace(/\]\((?:\.\.\/)?(README|GOVERNANCE|CONTRIBUTING|SIGNATORIES|IMPLEMENTATIONS|ADOPTERS|CHANGELOG|LICENSE|CODE_OF_CONDUCT)\.md(#[^)]*)?\)/g, `](${GH}/$1.md$2)`);
   md = md.replace(/\]\((?:\.\.\/)?rfcs\/([a-z0-9-]+)\.md(#[^)]*)?\)/g, `](${GH}/rfcs/$1.md$2)`);
 
+  // Everything else in the spec repository that is not a site page (release
+  // records, migration guides, schemas) → GitHub. Directories the site renders
+  // are handled by the rules around this one.
+  md = md.replace(/\]\((?:\.\.\/)?((?:docs|schemas|conformance|templates|scripts)\/[^)\s]*)\)/g, `](${GH}/$1)`);
+
   // The manifesto is a site page. Chapters link to it as ../MANIFESTO.md; the
   // repository root links to it as MANIFESTO.md.
   md = md.replace(/\]\((?:\.\.\/)?MANIFESTO\.md(#[^)]*)?\)/g, '](/manifesto/$1)');

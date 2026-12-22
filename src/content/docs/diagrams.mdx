@@ -1,11 +1,11 @@
 ---
-title: PDaC in nine diagrams
-description: Nine diagrams explaining what Product Definition as Code protects, what a product definition contains, how it changes, and where it stops.
+title: PDaC in thirteen diagrams
+description: Thirteen diagrams of Product Definition as Code - what it protects, what a definition contains, how it changes, where it stops, and its four values.
 ---
 
-Nine diagrams, each answering one question. They are the fastest way into the methodology, and the fastest way to see where it stops.
+The first nine diagrams each answer one question about the method. The last four draw the values of the manifesto. If you only look at one, look at [PDaC-0](#pdac-0--the-one-minute-map).
 
-They are **non-normative**. They explain Product Definition as Code; they do not define it. Where a diagram and the [specification](/spec/) appear to disagree, the specification wins. Their arrows are readable prose rather than the [canonical relationship vocabulary](/spec/relationships/), and some point in the derived direction.
+They are **non-normative**: where a diagram and the [specification](/spec/) seem to disagree, the specification wins. The arrow labels are plain English and do not use the [canonical relationship names](/spec/relationships/). Some arrows point in the derived direction.
 
 ## PDaC-0 · The one-minute map
 
@@ -13,71 +13,99 @@ They are **non-normative**. They explain Product Definition as Code; they do not
 
 ![Two zones. On the left, product thinking: what the product means, holding the accepted product definition, versioned, related and reviewable. On the right, software delivery: how the product is built, holding SDD specs, AI agents, developers, backlog and code. An arrow labelled "cited by" runs from the definition to delivery, and a dashed amber arrow returns, labelled "delivery evidence reveals new product questions or changes".](/diagrams/pdac-0-one-minute-map.png)
 
-PDaC preserves the accepted definition of the product. Everything that builds software uses it. Note what the picture does not claim: PDaC does not control delivery.
+PDaC keeps the accepted definition of the product, and delivery work cites it. How that work is organised is up to the team: PDaC does not control delivery.
 
 ## PDaC-1 · Product Definition Context
 
 **What is inside PDaC, and what remains outside?**
 
-![The PDaC boundary. Inside, six numbered concerns: the accepted product definition, product artifacts, relationships, Product Changes, validation and impact analysis, and citations to the definition; below them, drawn dashed, the derived graph and its views. Outside: SDD specifications, backlogs, technical design, source code, deployment, runtime operation and release management. The definition is cited by SDD specifications, which guide implementation, which produces evidence; a dashed amber arrow labelled "may reveal" runs from evidence back to Product Changes. The closing line reads: PDaC defines the product, delivery builds it.](/diagrams/pdac-1-product-definition-context.png)
+![Two sides. Inside PDaC: the accepted definition, product artifacts, relationships, Product Changes, validation and impact analysis, and citations, compiled into a derived graph and views, drawn dashed. Outside: SDD specifications cite the definition and guide implementation, which produces evidence; a dashed amber arrow labelled "may reveal" runs from evidence back to Product Changes. Also outside: backlogs, technical design, source code, deployment, runtime operation and release management.](/diagrams/pdac-1-product-definition-context.png)
 
-The boundary drawn explicitly. Evidence from delivery *may reveal* a Product Change. The dashed return path represents learning, not an automatic obligation. Authoritative: [the specification](/spec/).
+PDaC covers the definition of the product, and delivery builds it. What delivery finds out *may reveal* the need for a Product Change. The return arrow is dashed because nothing obliges anyone to propose one. Authoritative: [the specification](/spec/).
 
 ## PDaC-2 · Product Definition Model
 
 **What does it mean to define the product?**
 
-![A large boundary labelled Canonical Product Definition contains the product artifacts. Actors participate in Journeys, which realise Use Cases. Use Cases are governed by Business Rules, use the Domain and drive Requirements. The Domain contains Terms and Bounded Contexts. Requirements contain Functional Requirements, Quality Requirements and Constraints. Functional and Quality Requirements reference a teal Structured Behaviour through scenario-ref; Constraints do not. The Structured Behaviour is shown as Given, When and Then. Below the boundary, a Product Change affects the definition, the definition projects to Derived views, and Delivery consumers cite the definition. Delivery consumers include SDD specifications, AI agents, human teams, and backlog or code.](/diagrams/pdac-2-product-definition-model.png)
+![The canonical product definition. Actors participate in journeys, which realise use cases. Use cases are governed by business rules, use the domain and drive requirements. The domain holds terms and contexts, and a lifecycle has a term as its subject. Requirements are functional, quality or constraints; the first two point to structured behaviour, written as Given, When, Then, through scenario-ref. Below, Product Changes affect the definition, derived views are compiled from it, and delivery cites it.](/diagrams/pdac-2-product-definition-model.png)
 
-The definition is the boundary around the ten artifact kinds that compose it. They use seven colour families: domain terms share one with bounded contexts, and the three requirement kinds share another. Below the definition are the Product Change that moves it, the views derived from it and the delivery consumers that cite it. Structured Behaviour has its own teal family. This is the base model currently formalised, not the only model possible, and the arrows shown are illustrative rather than exhaustive. Authoritative: [Artifacts](/spec/artifacts/).
+The definition is the boundary around the eleven artifact kinds that compose it. Each kind has the colour that the Product Explorer gives it. Below the definition are the Product Change that moves it, the views derived from it and the delivery consumers that cite it. This is the model the specification formalises today; others are possible. The drawing leaves out some relationships. Authoritative: [Artifacts](/spec/artifacts/).
 
 ## PDaC-3 · Source to Graph
 
 **How is the graph obtained?**
 
-![Five numbered stages left to right: authored Markdown, badged source of truth; parse and validate; typed product artifacts, shown as the family prefixes; declared relationships, shown as a small node graph; and deterministic graph projection, badged derived. These feed a views panel holding product snapshot, impact analysis, reference validation, graph diff, navigation and citation status. The closing line reads: Markdown is the source of truth, the graph is compiled from Markdown.](/diagrams/pdac-3-source-to-graph.png)
+![Five stages left to right: authored Markdown, marked source of truth; parse and validate; typed artifacts, shown as eleven ID prefixes; declared relationships, where BR-014 applies to UC-003; and graph projection. The graph feeds the views: snapshot, impact, validation, diff, navigation and citation status. Graph and views are marked derived.](/diagrams/pdac-3-source-to-graph.png)
 
-The conceptual architecture of an implementation. It describes a transformation of information, not a deployed application. Authoritative: [manifesto](/manifesto/) principle 2 and [Validation](/spec/validation/).
+These are the steps an implementation follows, drawn as a flow of information. They do not describe a deployed application. Markdown is the source of truth, and the graph is compiled from it. Authoritative: [manifesto](/manifesto/) principle 2 and [Validation](/spec/validation/).
 
 ## PDaC-4 · Product Change
 
 **How does the accepted definition change?**
 
-![How the accepted definition changes, in three labelled bands. Intention of change: the current product definition. Proposed change: a proposed Product Change carrying add, modify and remove operations, marked semantic intent. Accepted state: after a review and acceptance step, a new accepted product state, annotated "this is the resulting accepted definition, not implementation". A separate panel shows the graph diff as a derived effect, where modifying BR-014 marks UC-003, JRN-002 and the SDD citations stale or affected. Three boxes separate the roles: Product Change is semantic intent, pull request is the review mechanism, graph diff is the derived effect. The closing line reads: PDaC detects impact, the consuming process decides what to do.](/diagrams/pdac-4-product-change.png)
+![The current definition leads to a proposed Product Change with add, modify and remove operations, then to review and acceptance by a person, then to a new accepted definition. Below, the graph diff is a derived effect: BR-014 is modified, UC-003 and JRN-002 are affected, and the SDD spec that cites BR-014 is stale.](/diagrams/pdac-4-product-change.png)
 
-Three things kept apart that are routinely conflated: the Product Change is semantic intent, the pull request is the review mechanism, and the graph diff is a derived effect. Since v0.3.0, apply forecasts the affected citation set before acceptance. Unresolved model impact can block apply; downstream citations reported as stale are surfaced for review and do not block it by themselves. Citations go *stale*, never *automatically propagated*. Authoritative: [Product Changes](/spec/product-changes/).
+Three things here are easy to confuse. The Product Change says what should be different and why. The pull request is where it gets reviewed. The graph diff is computed from the result. Since v0.3.0, apply forecasts the affected citation set before acceptance. Unresolved model impact can block apply; downstream citations reported as stale are surfaced for review and do not block it by themselves. A stale citation is never updated automatically. PDaC detects the impact, and the consuming process decides what to do. Authoritative: [Product Changes](/spec/product-changes/).
 
 ## PDaC-5 · Citation and Drift
 
 **How does PDaC connect to a consumer without replacing it?**
 
-![The citation chain and what happens when it drifts. A product artifact, UC-CHECKOUT-001, carrying accepted intent, is cited by an SDD specification, spec checkout-flow, which is implemented by code or another delivery artifact, which produces verification or delivery evidence. A panel lists four citation statuses: current, where the citation matches the accepted artifact; stale, where the cited artifact changed and the specification needs review; unresolved, where the citation cannot be resolved; and tampered, where an embedded block differs from canonical text at the recorded digest. A drift scenario shows UC-CHECKOUT-001 changing, the citation becoming stale, and a consumer reviewing the specification, marked human-controlled, with two rules stated: no automatic rewrite, and PDaC does not prescribe implementation.](/diagrams/pdac-5-citation-and-drift.png)
+![UC-CHECKOUT-001 is cited by an SDD specification, which is implemented by code, which produces evidence. The citation has one of four states: current, the text matches; stale, the artifact changed; unresolved, the ID is not found; tampered, the embedded copy was edited. A stale citation needs review, and a person reviews the specification.](/diagrams/pdac-5-citation-and-drift.png)
 
-The diagram for anyone asking how this relates to OpenSpec, Spec Kit, Claude Code, Copilot or any other coding agent. The specification is never rewritten for you, and PDaC does not decide how anything is implemented. Authoritative: [Citation Contract](/spec/citation-contract/).
+Start here if you use OpenSpec, Spec Kit, Claude Code, Copilot or another coding agent and want to know how PDaC fits with it. PDaC never rewrites your spec, and it does not decide how anything is implemented. Authoritative: [Citation Contract](/spec/citation-contract/).
 
 ## PDaC-6 · Impact Analysis
 
 **What happens when one part of the product changes?**
 
-![Impact analysis over a small graph neighbourhood, before and after a change. Before: BR-REFUND-001 connects to UC-REFUND-002, which is cited by an SDD spec and appears in JRN-CUSTOMER-001, which involves ACT-CUSTOMER-001. After: modifying BR-REFUND-001 walks the relationships to reach the affected product artifacts and the affected citations, each drawn with a dashed amber border labelled affected or stale. The closing line reads: PDaC detects impact, consumers decide what to do.](/diagrams/pdac-6-impact-analysis.png)
+![Impact analysis drawn as a blast radius around a changed rule. BR-REFUND-001, now 14 days and marked changed, sits at the centre. It governs UC-REFUND-002, inside the depth 1 ring. That appears in JRN-CUSTOMER-001, inside the depth 2 ring. Both are marked affected. The journey involves ACT-CUSTOMER-001, which lies outside the rings and is marked not reached. Outside the rings, an SDD spec cites the rule and is marked stale, because the rule it cites has changed.](/diagrams/pdac-6-impact-analysis.png)
 
-Why the relationships are the methodology, rather than a nicety. Impact follows the declared polarity of each relationship and stays within the one-hop neighbourhood defined by the changed Product Change. It does not blindly walk every incoming and outgoing edge. Separate valid causes remain visible even when they reach the same candidate. Affected artifacts carry a dashed amber border *and* the word `affected` or `stale`; colour never carries meaning alone. Authoritative: [Relationships](/spec/relationships/).
+Because artifacts declare how they relate, a tool can work out what a change reaches. The figure shows [structural impact](/spec/terminology/), the blast radius of a change: what can be reached from the changed artifact in the direction and to the depth you choose. It makes no claim about meaning. [Impact accounting](/spec/product-changes/#impact-accounting) in a Product Change is narrower: it follows the declared polarity of each relationship, stops at one hop, and asks for a judgement on each artifact it questions. The actor lies outside the radius drawn here. `Affected` marks an artifact the analysis reaches; `stale` marks a citation whose cited text has changed. Each state has its own word and shape, so colour never carries meaning alone. Authoritative: [Relationships](/spec/relationships/).
 
 ## PDaC-7 · Definition Ahead of Implementation
 
 **Why should the product definition not trail the code?**
 
-![Two timelines running at different speeds. The product thinking timeline runs the full width, passing accepted intent and later definition evolves. Below it, a shorter software delivery timeline starts later, passing cited by delivery work and then implementation; an arrow labelled "cited by" drops from accepted intent down onto it. During delivery, new evidence, a false assumption, an uncovered case or a required product decision feed a dashed amber path back up to the product timeline and into a proposed Product Change carrying semantic intent. A summary panel states that definition can lead implementation, with product thinking running ahead of software delivery and a dashed feedback arrow returning.](/diagrams/pdac-7-definition-ahead-of-implementation.png)
+![Two timelines. Product thinking starts first and runs the full width, from accepted intent to a definition that evolves. Software delivery starts later and cites the accepted intent. New evidence, a false assumption, an uncovered case or a required product decision goes back up as a proposed Product Change.](/diagrams/pdac-7-definition-ahead-of-implementation.png)
 
-The thesis. Not five mandatory phases: two speeds, and a feedback path between them. One-way authority, two-way learning. Authoritative: [the manifesto](/manifesto/).
+The definition can run ahead of the code, and the two do not have to move at the same speed. Delivery cites the definition. What delivery learns comes back as a proposed Product Change, and a person decides whether to accept it. Authoritative: [the manifesto](/manifesto/).
 
 ## PDaC-8 · Verification Derivation and Continuity
 
 **How do we know the implementation still satisfies the accepted definition?**
 
-![Deriving verification from the definition, and keeping it aligned. In the first band, a requirements artifact, FR-REFUND-001, carrying a verification obligation and derived from BR-REFUND-001, leads through Gherkin scenarios, executable tests and evidence to human assessment. In the second band, the definition moves from D1 to D2: a specification citing D1 has its citation go stale, the digest is updated so the specification now cites D2, affected scenarios are reviewed, new or revised Gherkin scenarios are written, and tests are implemented and executed. A note reads: explanatory projection, arrows clarify derivation and continuity, authored relationships remain defined by relationships.md. The closing line reads: PDaC derives traceable verification scenarios from accepted product intent; it proposes and keeps them aligned, while completeness and execution remain outside PDaC.](/diagrams/pdac-8-verification-derivation-and-continuity.png)
+![Two rows. From requirement to evidence: FR-REFUND-001, a verification obligation derived from BR-REFUND-001, leads to Gherkin scenarios, executable tests, evidence and human assessment. When the product changes: the definition moves from D1 to D2, the citation is stale, the digest is updated so the spec cites D2, the affected scenarios are reviewed and revised, and the tests run.](/diagrams/pdac-8-verification-derivation-and-continuity.png)
 
-Functional and Quality Requirements can contain an inline verification scenario or refer to an independent Structured Behaviour through `scenario-ref`. An inline scenario is cited through an anchor on its Requirement. A Structured Behaviour is cited directly by its own ID and the digest of the whole artifact. v0.3.0 also permits a small external Verification Evidence record to cite the product behaviour it verifies. That record is traceable evidence of an external run, not a test-management subsystem: PDaC does not schedule, execute or judge the test. Authoritative: [Artifacts](/spec/artifacts/), [Verification Evidence](/spec/verification-evidence/) and the [Citation Contract](/spec/citation-contract/).
+Functional and Quality Requirements can contain an inline verification scenario or refer to an independent Structured Behaviour through `scenario-ref`. An inline scenario is cited through an anchor on its Requirement. A Structured Behaviour is cited directly by its own ID and the digest of the whole artifact. v0.3.0 also permits a small external Verification Evidence record to cite the product behaviour it verifies. That record points to a test run made somewhere else. PDaC does not schedule, execute or judge the test. Authoritative: [Artifacts](/spec/artifacts/), [Verification Evidence](/spec/verification-evidence/) and the [Citation Contract](/spec/citation-contract/).
+
+## The four values
+
+The [manifesto](/manifesto/) values the left side of each line over the right. The green tick marks the side valued more; the right side still has value.
+
+### PDaC-9 · A defined product
+
+![A defined product over a queue of tickets. On the left, a customer, a journey, a use case, a business rule and an example, connected by arrows, with a green tick. A "vs" badge separates it from the right side, in grey: five separate tickets.](/diagrams/pdac-9-defined-product.png)
+
+Tickets tell the team what to do next. Once they are closed, someone still has to know what the product does.
+
+### PDaC-10 · Explicit change
+
+![Explicit change over casual edits. On the left, a rule of 30 days goes through a Product Change that records what changes, why (too many late returns) and who accepted it, and becomes 14 days. On the right, in grey, a page where 30 was crossed out by hand, with the question: who, why?](/diagrams/pdac-10-explicit-change.png)
+
+Six months later you can still find out who accepted the 14 days, and why.
+
+### PDaC-11 · Typed relationships
+
+![Typed relationships over organized documents. On the left, a refund rule applies to a use case, uses a term and is illustrated by an example. On the right, in grey, tidy folders of files with no links between them.](/diagrams/pdac-11-typed-relationships.png)
+
+Both sides hold the same three files. On the left you can also see that the rule applies to a use case and which example illustrates it. The IDs are shortened for the drawing.
+
+### PDaC-12 · Human judgment
+
+![Human judgment over machine confidence. On the left, the tool checks, the agent proposes and a person decides. On the right, in grey, a gauge that says 98% sure.](/diagrams/pdac-12-human-judgment.png)
+
+An agent can propose a change and sound very sure about it. A person still has to accept it.
 
 ## Using them
 
