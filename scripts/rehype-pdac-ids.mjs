@@ -8,7 +8,7 @@ const FAMILY = {
   BR: 'br',
   TERM: 'term',
   BC: 'term',
-  LC: 'term',
+  LC: 'lc',
   FR: 'req',
   QR: 'req',
   CON: 'req',
