@@ -1,4 +1,4 @@
-// Rehype plugin: tag inline artifact IDs with their family class so CSS can
+// Rehype plugin: tag inline artifact IDs with their kind class so CSS can
 // apply the PDaC color contract. The prefix text itself remains the primary
 // (accessible) channel; color is reinforcement only.
 const FAMILY = {
@@ -7,11 +7,11 @@ const FAMILY = {
   UC: 'uc',
   BR: 'br',
   TERM: 'term',
-  BC: 'term',
+  BC: 'bc',
   LC: 'lc',
-  FR: 'req',
-  QR: 'req',
-  CON: 'req',
+  FR: 'fr',
+  QR: 'qr',
+  CON: 'con',
   SB: 'sb',
   CHG: 'chg',
 };

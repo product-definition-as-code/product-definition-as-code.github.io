@@ -1,8 +1,8 @@
 /* ============================================================
    PDaC brand tokens (color contract; the brand guide lives in the
    org's private strategy repository)
-   Whiteboard explains, blueprint specifies. One hue per artifact
-   family, everywhere. Color reinforces the prefix, never replaces it.
+   Whiteboard explains, blueprint specifies. One color per artifact
+   kind, the same as in the Product Explorer. Color reinforces the prefix, never replaces it.
    ============================================================ */
 
 :root {
@@ -24,16 +24,22 @@
   --sl-color-accent: #6c8cff;
   --sl-color-accent-high: var(--pdac-ice);
 
-  /* Artifact family colors, lightened for AA contrast on dark */
-  --pdac-act: #57b98a;
-  --pdac-jrn: #7c9bff;
-  --pdac-uc: #b197fc;
-  --pdac-br: #e2b93b;
-  --pdac-term: #f0883e;
+  /* Artifact kind colors: the Product Explorer's dark palette */
+  --pdac-act: #80a9ff;
+  --pdac-jrn: #ab8ffa;
+  --pdac-uc: #4fcb8c;
+  --pdac-br: #f79c50;
+  --pdac-term: #e3b544;
+  --pdac-bc: #43c4da;
+  --pdac-fr: #f27ec2;
+  --pdac-qr: #a9b2c5;
+  --pdac-con: #f7776c;
+  --pdac-sb: #a5d05a;
   --pdac-lc: #dc8cf7;
-  --pdac-req: #f07a76;
-  --pdac-sb: #5eead4;
   --pdac-chg: var(--pdac-ice);
+
+  /* Starlight's default leaves two kinds just under AA */
+  --sl-color-bg-inline-code: #2e313a;
 }
 
 /* --- Light theme ------------------------------------------- */
@@ -44,16 +50,20 @@
   --sl-color-bg: var(--pdac-paper);
   --sl-color-text: var(--pdac-ink);
 
-  /* Artifact family colors, darkened for AA on the inline code background */
-  --pdac-act: #27704b;
-  --pdac-jrn: #1d3fbf;
-  --pdac-uc: #6b46c1;
-  --pdac-br: #8a5a12;
-  --pdac-term: #a84a1a;
+  /* Artifact kind colors: the Product Explorer's light palette */
+  --pdac-act: #2359b5;
+  --pdac-jrn: #6941c6;
+  --pdac-uc: #18794e;
+  --pdac-br: #b54708;
+  --pdac-term: #8a6100;
+  --pdac-bc: #0b7285;
+  --pdac-fr: #b0287a;
+  --pdac-qr: #56607a;
+  --pdac-con: #b42318;
+  --pdac-sb: #466c10;
   --pdac-lc: #8a2fb0;
-  --pdac-req: #c53030;
-  --pdac-sb: #0f766e;
   --pdac-chg: var(--pdac-blueprint-navy);
+  --sl-color-bg-inline-code: var(--sl-color-gray-6);
 }
 
 /* --- Header: navy always, light text always ----------------- */
@@ -167,7 +177,7 @@ mobile-starlight-toc .display-current {
 }
 
 /* --- Diagrams -------------------------------------------------
-   The figures are drawn on Paper and carry the artifact family colors.
+   The figures are drawn on Paper and carry the artifact kind colors.
    They are never inverted in dark mode: inversion would break the color
    contract below. Instead the light ground is framed so it reads as a
    deliberate card rather than a bleed. */
@@ -203,9 +213,12 @@ mobile-starlight-toc .display-current {
 .pdac-uc   { --pdac-fam: var(--pdac-uc); }
 .pdac-br   { --pdac-fam: var(--pdac-br); }
 .pdac-term { --pdac-fam: var(--pdac-term); }
-.pdac-lc   { --pdac-fam: var(--pdac-lc); }
-.pdac-req  { --pdac-fam: var(--pdac-req); }
+.pdac-bc   { --pdac-fam: var(--pdac-bc); }
+.pdac-fr   { --pdac-fam: var(--pdac-fr); }
+.pdac-qr   { --pdac-fam: var(--pdac-qr); }
+.pdac-con  { --pdac-fam: var(--pdac-con); }
 .pdac-sb   { --pdac-fam: var(--pdac-sb); }
+.pdac-lc   { --pdac-fam: var(--pdac-lc); }
 .pdac-chg  { --pdac-fam: var(--pdac-chg); }
 
 /* --- Homepage sections -----------------------------------------
