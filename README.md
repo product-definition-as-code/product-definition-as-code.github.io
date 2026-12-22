@@ -18,9 +18,7 @@ npm run dev
 
 After `npm run build`, `npm run check:links` fails if any internal link, image or anchor in `dist/` points nowhere. The deployment runs the same check before publishing.
 
-`npm run sync` replaces the `%PRODSHAPE_VERSION%` placeholder in `src/content/docs/index.mdx` and `public/demo.sh`. Restore both before committing.
-
-The homepage shows a screenshot of the example shop, `src/assets/example-shop.webp`. Take a new one when the Snapshot below is regenerated.
+`npm run sync` replaces the `%PRODSHAPE_VERSION%` placeholder in `public/demo.sh`. Restore it before committing.
 
 ## Example Product Snapshot
 

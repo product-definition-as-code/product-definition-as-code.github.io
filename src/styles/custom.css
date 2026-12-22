@@ -138,86 +138,6 @@ mobile-starlight-toc .display-current {
   color: var(--pdac-ice) !important;
 }
 
-/* --- The homepage --------------------------------------------
-   The opening, the refund dates and the method diagram carry their own scoped
-   styles in src/components/home. What follows is the page around them. */
-[data-has-hero] .sl-markdown-content > :is(h2, .sl-heading-wrapper.level-h2):not(:first-child) {
-  margin-top: clamp(4.5rem, 9vw, 7.5rem);
-}
-[data-has-hero] .sl-markdown-content > :is(p, ul, ol, details):not(.not-content) {
-  max-width: 46rem;
-}
-
-.pdac-roles table {
-  display: table;
-  width: 100%;
-}
-.pdac-roles :is(th, td) {
-  padding-block: 0.9rem;
-  vertical-align: top;
-}
-
-.sl-markdown-content .pdac-shop-shot {
-  display: block;
-  margin-block: 1.5rem;
-  border-radius: 0.5rem;
-}
-.pdac-shop-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
-}
-.pdac-shop-shot:focus-visible {
-  outline: 3px solid var(--sl-color-text-accent);
-  outline-offset: 3px;
-}
-
-.pdac-fit {
-  display: grid;
-  gap: 2rem;
-}
-.sl-markdown-content .pdac-fit > div {
-  margin-top: 0;
-}
-
-/* On a phone each role becomes a block, so no column is squeezed or cut. */
-@media (max-width: 49.999rem) {
-  .pdac-roles :is(table, tbody, tr, td) {
-    display: block;
-  }
-  .pdac-roles thead {
-    display: none;
-  }
-  .sl-markdown-content .pdac-roles :is(tr, td) {
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-  .pdac-roles tr + tr {
-    margin-top: 1.75rem;
-  }
-  .pdac-roles td + td {
-    margin-top: 0.35rem;
-  }
-  .pdac-roles td:nth-child(2)::before {
-    content: 'Does: ';
-    font-weight: 600;
-  }
-  .pdac-roles td:nth-child(3)::before {
-    content: 'Does not: ';
-    font-weight: 600;
-  }
-}
-
-@media (min-width: 50rem) {
-  .pdac-fit {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4rem;
-  }
-}
-
 /* Below Starlight's sidebar breakpoint the nav takes a second row, so the bar
    grows. Everything that positions against the header derives from
    --sl-nav-height, so raising it is enough; the logo is capped because
@@ -268,16 +188,6 @@ mobile-starlight-toc .display-current {
   color: var(--sl-color-gray-3);
 }
 
-/* --- The demo video --------------------------------------------
-   Framed like the diagrams so the navy terminal reads as a deliberate card. */
-.pdac-demo-video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.5rem;
-}
-
 /* --- The color contract: artifact IDs ------------------------
    Applied by scripts/rehype-pdac-ids.mjs to inline code matching
    an artifact ID or prefix. Monospace and the visible prefix stay
@@ -294,3 +204,52 @@ mobile-starlight-toc .display-current {
 .pdac-req  { --pdac-fam: var(--pdac-req); }
 .pdac-sb   { --pdac-fam: var(--pdac-sb); }
 .pdac-chg  { --pdac-fam: var(--pdac-chg); }
+
+/* --- Homepage sections -----------------------------------------
+   The opening and the refund example carry their own scoped styles in
+   src/components/home. */
+[data-has-hero] .sl-markdown-content > :is(h2, .sl-heading-wrapper.level-h2):not(:first-child) { margin-top: clamp(3rem, 5vw, 4.25rem); }
+[data-has-hero] .sl-markdown-content > :is(p, ul, ol):not(.not-content) { max-width: 46rem; }
+.sl-markdown-content .pdac-values { display: grid; gap: 1.25rem; }
+.sl-markdown-content .pdac-values > p { margin: 0; max-width: none; }
+@media (min-width: 50rem) { .pdac-values { grid-template-columns: 1fr 1fr; } }
+[data-has-hero] .sl-markdown-content .sl-heading-wrapper.level-h2 > h2 { max-width: 24ch; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+[data-has-hero] .sl-markdown-content :is(.pdac-verbs, .pdac-pair, .pdac-limits) { margin-top: 1.25rem; }
+/* The five verbs. Each icon is a mask, so it takes the heading's colour in both themes. */
+.sl-markdown-content .pdac-verbs > * { margin: 0; }
+.pdac-verbs h3 { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; color: var(--sl-color-text-accent) !important; }
+.pdac-verbs h3::before { content: ''; flex: none; width: 1.5rem; height: 1.5rem; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+#decide { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21a7 7 0 0 1 12-5M15 19l2.5 2.5L22 16'/%3E%3C/svg%3E"); }
+#relate { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='12' r='3'/%3E%3Ccircle cx='19' cy='5' r='3'/%3E%3Ccircle cx='19' cy='19' r='3'/%3E%3Cpath d='M8 11l8-5M8 13l8 5'/%3E%3C/svg%3E"); }
+#version { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='5' r='3'/%3E%3Ccircle cx='6' cy='19' r='3'/%3E%3Ccircle cx='18' cy='8' r='3'/%3E%3Cpath d='M6 8v8M18 11c0 4-6 3-10 6'/%3E%3C/svg%3E"); }
+#cite { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 17c3 0 5-2 5-6V6H3v6h6M14 17c3 0 5-2 5-6V6h-6v6h6'/%3E%3C/svg%3E"); }
+#check { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H5v18h14V8zM14 3v5h5M9 14l2.5 2.5L16 12'/%3E%3C/svg%3E"); }
+.pdac-verbs > p { padding: 0.25rem 0 1.25rem; line-height: 1.55; }
+@media (min-width: 50rem) {
+  .pdac-verbs { display: grid; grid-template-columns: 11rem 1fr; }
+  .sl-markdown-content .pdac-verbs > * { padding-block: 0.8rem; border-top: 1px solid var(--sl-color-gray-5); }
+}
+.sl-markdown-content .pdac-pair { display: grid; gap: 1rem 2.5rem; margin-bottom: 1.5rem; }
+.sl-markdown-content .pdac-pair > p { margin: 0; line-height: 1.65; }
+.sl-markdown-content .pdac-pair > p:first-child { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem); font-weight: 600; line-height: 1.35; color: var(--sl-color-white); }
+@media (min-width: 50rem) {
+  .pdac-pair { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pdac-pair > p:first-child { grid-column: 1 / -1; }
+}
+.sl-markdown-content .pdac-limits ul { display: grid; gap: 0; max-width: 52rem; margin: 0; padding: 0; list-style: none; }
+.sl-markdown-content .pdac-limits li { margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--sl-color-gray-5); line-height: 1.6; }
+.pdac-limits li:first-child { font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.35rem); }
+.sl-markdown-content .pdac-next { display: grid; gap: 2.25rem; margin-top: clamp(3rem, 5vw, 4.25rem); padding-top: 2rem; border-top: 3px solid var(--sl-color-text-accent); }
+.sl-markdown-content .pdac-next > div { margin: 0; }
+[data-has-hero] .sl-markdown-content .pdac-next .sl-heading-wrapper.level-h2 { margin-top: 0; }
+[data-has-hero] .sl-markdown-content .pdac-next .sl-heading-wrapper.level-h2 > h2 { font-size: 1.75rem; }
+@media (min-width: 60rem) { .pdac-next { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+[data-has-hero] .sl-markdown-content > p:has(> img) { max-width: none !important; }
+
+/* --- Buttons have square corners, everywhere ------------------- */
+.sl-link-button,
+button,
+header.header site-search button[data-open-modal],
+header.header site-search button[data-open-modal] > kbd {
+  border-radius: 0 !important;
+}

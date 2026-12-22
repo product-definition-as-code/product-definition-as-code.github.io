@@ -1,0 +1,102 @@
+---
+// The refund example in three steps. Each step changes the same three specs on
+// the right. It illustrates `prodshape citations verify` and runs nothing.
+// Without JavaScript every step is open and the specs show the last one.
+const specs = [
+  { file: 'billing/spec.md:4', text: 'Refunds are issued for purchases made in the last 30 days.' },
+  { file: 'checkout/spec.md:4', text: 'Customers can request a refund within 30 days of delivery.' },
+  { file: 'support/spec.md:4', text: 'If the order is less than a month old, offer a refund.' },
+];
+---
+
+<div class="refund not-content" data-refund data-step="3">
+  <div class="steps">
+    <section data-n="1">
+      <h3><button type="button" aria-controls="refund-1">Three specs</button></h3>
+      <div id="refund-1"><p>Billing counts 30 days from the <em>purchase</em> and checkout counts them from <em>delivery</em>. Nobody decided that difference.</p></div>
+    </section>
+    <section data-n="2">
+      <h3><button type="button" aria-controls="refund-2">Define the rule once</button></h3>
+      <div id="refund-2"><p>The rule goes in one small Markdown file with an ID. The three specs cite <code>BR-REFUND-001</code> and stop repeating it in their own words.</p></div>
+    </section>
+    <section data-n="3">
+      <h3><button type="button" aria-controls="refund-3">The rule changes</button></h3>
+      <div id="refund-3"><p>The product owner accepts 14 days instead of 30.</p><p>All three citations are now <code>stale</code>, because the text they recorded is no longer the current one. PDaC leaves the specs alone, and a person reviews each one.</p></div>
+    </section>
+  </div>
+
+  <div class="scene">
+    <div class="rule" data-rule>
+      <p class="id">BR-REFUND-001</p>
+      <p class="words">Refunds are accepted within <del>30</del> <ins>14</ins> days of delivery.</p>
+    </div>
+    <ul>
+      {specs.map((s) => (
+        <li>
+          <span class="file">{s.file}</span>
+          <span class="own" data-own>{s.text}</span>
+          <span class="cite" data-cite>cites <b>BR-REFUND-001</b></span>
+          <span class="state" data-state>stale</span>
+        </li>
+      ))}
+    </ul>
+    <p class="out" data-out role="status">3 citation(s): 0 current, 3 stale, 0 tampered, 0 unresolved</p>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-refund]')) {
+    const all = (q: string) => [...root.querySelectorAll<HTMLElement>(q)];
+    const go = (step: number) => {
+      root.dataset.step = String(step);
+      for (const s of all('section')) {
+        const open = Number(s.dataset.n) === step;
+        s.querySelector('button')!.setAttribute('aria-expanded', String(open));
+        s.querySelector<HTMLElement>('div')!.hidden = !open;
+      }
+      for (const e of all('[data-own]')) e.hidden = step > 1;
+      for (const e of all('[data-cite], [data-state]')) e.hidden = step === 1;
+      for (const e of all('[data-state]')) e.textContent = step === 3 ? 'stale' : 'current';
+      all('[data-rule]')[0].hidden = step === 1;
+      all('[data-out]')[0].textContent =
+        step === 1 ? '' : `3 citation(s): ${step === 2 ? '3 current, 0 stale' : '0 current, 3 stale'}, 0 tampered, 0 unresolved`;
+    };
+    for (const b of all('section button')) b.addEventListener('click', () => go(Number(b.closest('section')!.dataset.n)));
+    root.classList.add('live');
+    go(1);
+  }
+</script>
+
+<style>
+  .refund { --amber: #d98f0e; --amber-ground: #fdf3dc; display: grid; gap: 1.5rem clamp(2rem, 5vw, 4rem); margin-top: 1.25rem; }
+  :global([data-theme='dark']) .refund { --amber: #e2b93b; --amber-ground: #33290f; }
+  p, h3 { margin: 0; }
+  [hidden] { display: none !important; }
+  section { border-top: 1px solid var(--sl-color-gray-5); }
+  section:last-child { border-bottom: 1px solid var(--sl-color-gray-5); }
+  h3 { font-size: inherit; }
+  h3 button { width: 100%; padding: 1rem 0; border: 0; background: none; color: var(--sl-color-gray-2); font: inherit; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 700; line-height: 1.25; text-align: start; cursor: pointer; }
+  h3 button:hover, h3 button[aria-expanded='true'] { color: var(--sl-color-text-accent); }
+  button:focus-visible { outline: 3px solid var(--sl-color-text-accent); outline-offset: 2px; }
+  section > div { display: grid; gap: 0.75rem; padding-bottom: 1.25rem; font-size: 1.0625rem; line-height: 1.6; color: var(--sl-color-gray-1); }
+  code { font-size: 0.92em; white-space: nowrap; }
+  .scene { display: grid; align-content: start; gap: 0.75rem; }
+  .rule { padding: 1.1rem 1.35rem; border-radius: 0.5rem; background: var(--pdac-blueprint-deep); color: #fdfdfc; }
+  .id { font-family: var(--__sl-font-mono); font-size: 0.9375rem; color: var(--pdac-ice); }
+  .words { margin-top: 0.25rem; font-size: clamp(1.15rem, 1rem + 0.7vw, 1.4rem); font-weight: 600; line-height: 1.35; }
+  del { color: var(--pdac-ice); font-weight: 400; }
+  ins { color: #ffd166; text-decoration: none; }
+  [data-step='2'] del { color: inherit; font-weight: inherit; text-decoration: none; }
+  [data-step='2'] ins { display: none; }
+  ul { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; padding: 0.9rem 1.15rem; border: 2px solid var(--sl-color-gray-5); border-radius: 0.5rem; transition: background 0.2s, border-color 0.2s; }
+  .file { grid-column: 1 / -1; font-family: var(--__sl-font-mono); font-size: 0.875rem; color: var(--sl-color-gray-2); }
+  .own, .cite { font-size: 1.0625rem; line-height: 1.45; color: var(--sl-color-white); }
+  .own { grid-column: 1 / -1; }
+  .refund:not(.live) .own { display: none; }
+  .cite b { font-family: var(--__sl-font-mono); font-size: 0.95em; color: var(--pdac-br); }
+  .state { font-family: var(--__sl-font-mono); font-weight: 700; color: var(--sl-color-white); }
+  [data-step='3'] li { border-color: var(--amber); border-style: dashed; background: var(--amber-ground); }
+  .out { min-height: 1.5em; font-family: var(--__sl-font-mono); font-size: 0.875rem; line-height: 1.5; color: var(--sl-color-gray-1); }
+  @media (min-width: 50rem) { .refund { grid-template-columns: 1fr 1.15fr; } .scene { min-height: 26rem; } }
+</style>

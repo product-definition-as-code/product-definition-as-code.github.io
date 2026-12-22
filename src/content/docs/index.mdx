@@ -1,163 +1,127 @@
 ---
-title: Keep product decisions in one place
+title: Define once. Build from it. Change without losing track.
 # The description is the canonical PDaC one-line definition, verbatim, and it is
 # also the share-preview text: keep it between 100 and 160 characters.
 description: Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating.
 template: splash
-# Rendered by src/components/home/RuleChange.astro, through the Hero override.
-# The tagline promises only what the tool does: it checks recorded citations.
+# Rendered by src/components/home/Opening.astro, through the Hero override. The
+# tagline is the canonical one-line definition, verbatim. Do not paraphrase it.
 hero:
-  title: Keep product decisions in one place
-  tagline: When a rule changes, see which documents citing it need review.
+  title: Define once. Build from it. Change without losing track.
+  tagline: Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating.
 ---
 
-import { Image } from 'astro:assets';
 import { LinkButton } from '@astrojs/starlight/components';
-import RefundDates from '../../components/home/RefundDates.astro';
-import Method from '../../components/home/Method.astro';
-import DemoScript from '../../components/home/DemoScript.astro';
-import exampleShop from '../../assets/example-shop.webp';
-import provenance from '../../data/example-snapshot.json';
+import RefundRule from '../../components/home/RefundRule.astro';
 
-{/* Eight sections, the opening included, and each one answers a new question:
-    what it is, what it prevents, how it works, who does what, whether it runs,
-    what a whole product looks like, when to skip it, and where to start. */}
+{/* Six sections, the opening included: what product governance is for, how it
+    works, one example, why it is not waterfall, where it stops, what to do next.
+    The four value diagrams carry the manifesto's four lines as their titles. */}
 
-## One refund policy, two answers
+<div className="pdac-values">
 
-Three documents describe the same policy in their own words. Nobody chose the difference.
+![A defined product over a queue of tickets. On the left, a customer, a journey, a use case, a business rule and an example, connected by arrows, with a green tick. A "vs" badge separates it from the right side, in grey: five separate tickets.](/diagrams/pdac-9-defined-product.png)
 
-<RefundDates />
+![Explicit change over casual edits. On the left, a rule of 30 days goes through a Product Change that records what changes, why (too many late returns) and who accepted it, and becomes 14 days. On the right, in grey, a page where 30 was crossed out by hand, with the question: who, why?](/diagrams/pdac-10-explicit-change.png)
 
-## Write it once, then point to it
+![Typed relationships over organized documents. On the left, a refund rule applies to a use case, uses a term and is illustrated by an example. On the right, in grey, tidy folders of files with no links between them.](/diagrams/pdac-11-typed-relationships.png)
 
-{/* The first sentence is the canonical PDaC one-line definition, verbatim from
-    the spec repository's README (canonical-pdac-definition markers). Do not
-    paraphrase it here. */}
-
-Product Definition as Code keeps the agreed product definition in versioned Markdown that delivery work cites instead of restating.
-
-<Method />
-
-[See the method in nine diagrams](/diagrams/)
-
-## People decide, tools check
-
-Take the change from 30 to 14 days. This is what each one does.
-
-<div className="pdac-roles">
-
-| | Does | Does not |
-| --- | --- | --- |
-| **Product owner** | Proposes the new rule, or reviews it, and accepts what it means | Search every document for the old wording |
-| **Engineer** | Reviews each marked document, then updates the spec, the code and the tests | Guess which wording is the agreed one |
-| **Coding agent** | Reads the rule by its ID and reports what contradicts it | Accept a change to the product |
-| **The check** | Lists each citation of the old text, by file and line | Say whether the rule is right, or whether the code follows it |
+![Human judgment over machine confidence. On the left, the tool checks, the agent proposes and a person decides. On the right, in grey, a gauge that says 98% sure.](/diagrams/pdac-12-human-judgment.png)
 
 </div>
 
-## See a real check
+## How it works
 
-<span id="see-the-checks-run-3-minutes"></span>This is what the command prints after the refund rule changes in a small test repository:
+<div className="pdac-verbs">
 
-```console
-$ prodshape citations verify
-stale  BR-REFUND-001  openspec/specs/billing/spec.md:4
-stale  BR-REFUND-001  openspec/specs/checkout/spec.md:4
-stale  BR-REFUND-001  openspec/specs/support/spec.md:4
-3 citation(s): 0 current, 3 stale, 0 tampered, 0 unresolved
-```
+### Decide
 
-Each citation records a digest of the rule's text. When the text changes, the digest no longer matches and the citation is `stale`. The tool does not rewrite the document: a person reviews it. The output above leaves out the warning lines, and the [Citation Contract](/spec/citation-contract/) has the full rules.
+To change the definition you open a Product Change. It says what should change and why, and it stays a proposal until a person accepts it in review.
 
-<video
-  className="pdac-demo-video"
-  muted
-  playsinline
-  controls
-  preload="none"
-  width="914"
-  height="658"
-  poster="/pdac-demo-poster.png"
-  aria-label="Terminal recording, 43 seconds. grep shows three specs paraphrasing one refund rule three different ways. The rule is defined once as BR-REFUND-001 in a small Markdown file. Each spec cites it by ID and content digest; verification reports three current citations. The rule changes from 30 to 14 days, and verification reports three stale citations with PRODUCT061 warnings naming each file and line."
->
-  <source src="/pdac-demo.webm" type="video/webm" />
-  <source src="/pdac-demo.mp4" type="video/mp4" />
-</video>
+### Relate
 
-_The whole story in 43 seconds, recorded from the real command._
+Each artifact names the others it depends on and how: this rule applies to that use case. A tool can follow those links to show what a change may affect.
 
-<details>
-<summary>Run it yourself</summary>
+### Version
 
-Save [demo.sh](/demo.sh), read it, then run `bash demo.sh`. It needs Node.js and works in a temporary directory, with no global install and no git. It is verified against `@prodshape/cli@%PRODSHAPE_VERSION%`. On Windows, use Git Bash or WSL.
+The definition is Markdown in a git repository. You review a change as a diff, and the history shows how each rule got to where it is.
 
-The script edits the rule directly to keep the demo short. A real repository changes it through a [Product Change](/spec/product-changes/).
+### Cite
 
-<DemoScript />
+A spec, a task or an agent prompt points to a rule by its ID and records a digest of the text it relied on.
 
-</details>
+### Check
 
-## Explore a whole product
+When that text changes, the digest no longer matches and the tool marks the citation for review. It only compares text, so it cannot tell you whether the rule is a good one.
 
-A real product has more than one rule. This example shop has {provenance.artifacts} linked pieces, from customers and journeys to rules and requirements, with {provenance.relationships} relationships between them. Search for the refund rule and follow what it touches.
+</div>
 
-<a className="pdac-shop-shot" href="/example/shop/">
-  <Image
-    src={exampleShop}
-    alt="The example shop's product map: actors, journeys, use cases, business rules, terms and requirements, each shown as a group of named items."
-    widths={[480, 800, 1200, 1800]}
-    sizes="(min-width: 72rem) 67rem, 94vw"
-  />
-</a>
+## One rule, three wordings
 
-<LinkButton href="/example/shop/">Open the example shop</LinkButton>
+<span id="see-the-checks-run-3-minutes"></span>
 
-## Know when to skip it
+<RefundRule />
 
-<div className="pdac-fit">
+You can also [browse the example shop](/example/shop/), which has a whole product definition behind it.
+
+## Why this is not waterfall
+
+<div className="pdac-pair">
+
+You can start building long before the definition is complete.
+
+Begin with the rule your current ticket needs. There is a [template](/templates/) for each kind of file, and you can try it without installing anything. The definition can change in the same pull request as the code or in one of its own.
+
+Building will teach you things about the product. They come back as a proposed Product Change, and a person decides whether to accept it.
+
+What you do not know yet stays written down as an open question until a person answers it.
+
+</div>
+
+![Two timelines. Product thinking starts first and runs the full width, from accepted intent to a definition that evolves. Software delivery starts later and cites the accepted intent. New evidence, a false assumption, an uncovered case or a required product decision goes back up as a proposed Product Change.](/diagrams/pdac-7-definition-ahead-of-implementation.png)
+
+## Where it stops
+
+<div className="pdac-limits">
+
+- **A definition can pass every check and still describe the wrong product.**
+- A `current` citation means the rule still says what it said when it was cited. The spec, the ticket or the code may contradict it anyway.
+- You still need interviews, research and experiments. PDaC records the decisions you take from them.
+- The files live in your repository, so protecting the main branch is up to you.
+- It is early. The current released specification is **PDaC v0.5.0**, serialization `v1alpha2`, a draft extracted from one working implementation. There is one listed adopter.
+
+</div>
+
+The [known limits](/known-limits/) page has the rest.
+
+<div className="pdac-next">
 <div>
 
-### It is likely to help when
+## Adopt it
 
-- product behaviour spans several teams or repositories
-- decisions have to last for years
-- a misreading is expensive
-- agents or new people keep rebuilding the same context
-- you need evidence for an audit
+Pick a decision people keep repeating, or keep getting slightly wrong. Write it down once, give it an ID and cite it from one real ticket. You can stop there and see whether it helps.
+
+<LinkButton href="/adoption/" icon="right-arrow">Adopt PDaC in your SDLC</LinkButton>
 
 </div>
 <div>
 
-### Leave it when
+## Challenge it
 
-- you are building a disposable prototype
-- the team is very small and sits together
-- you are still finding out what the market wants
+The specification is open for comment, and I would like to hear where you disagree. Open an issue, or an RFC if you can name the normative text you would change.
 
-A good README and a short feedback loop will serve you better.
+<LinkButton href="https://github.com/product-definition-as-code/spec/issues" variant="secondary" icon="external">Open an issue</LinkButton>
+
+</div>
+<div>
+
+## Build it with me
+
+I want this specification to have more than one implementation. If you are building one, open an issue and tell me.
+
+You can also sign the manifesto if you agree with its values and principles. That commits neither you, nor your employer, nor your projects to anything else.
+
+<LinkButton href="/manifesto/" variant="secondary" icon="open-book">Read and sign the manifesto</LinkButton>
 
 </div>
 </div>
-
-Writing and maintaining the definition takes time, and its return on investment is not known yet. There is one implementation and one listed adopter, which is that same implementation. The current released specification is **PDaC v0.5.0**, and it is still an early draft. The [known limits](/known-limits/) page lists every gap we know about, and the [release record](https://github.com/product-definition-as-code/spec/blob/main/docs/releases/v0.5.0.md) has the test evidence.
-
-## Start with one decision
-
-1. Pick a rule that people keep repeating, or keep getting slightly wrong.
-2. Write it in one file and ask whoever owns the product to agree it.
-3. Point one real ticket or spec at it. Then decide whether it was worth keeping.
-
-You need no tool for this.
-
-<LinkButton href="/adoption/">Write your first rule</LinkButton>
-<LinkButton href="/manifesto/" variant="minimal" data-goatcounter-click="manifesto-cta">Read and sign the manifesto</LinkButton>
-
-### Go deeper
-
-- [The specification](/spec/), for exact definitions and rules
-- [Articles](/articles/), for the argument and where the method comes from
-- [Proof-driven development](/formal-verification/), for formal contracts, checked code and what the research did not show
-- [ProductShape](https://github.com/juangcarmona/productshape?utm_source=pdac.dev&utm_medium=site&utm_campaign=proof-productshape), the reference implementation of Product Definition as Code
-- [Build an implementation](https://github.com/product-definition-as-code/spec/blob/main/IMPLEMENTATIONS.md?utm_source=pdac.dev&utm_medium=site&utm_campaign=build-implementation), for the conformance and listing criteria
-- [The founding article](https://jgcarmona.com/en/product-definition-as-code/?utm_source=pdac.dev&utm_medium=site&utm_campaign=origin-blog-post), July 2026
