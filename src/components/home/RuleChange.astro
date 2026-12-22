@@ -1,0 +1,279 @@
+---
+// The homepage opening: one rule changes, and the documents that cite it are
+// marked for review. It is a scripted illustration and says so on the page; the
+// real command output is further down. The copy comes from index.mdx.
+//
+// Without JavaScript the first state is complete and the button stays hidden.
+const { data } = Astro.locals.starlightRoute.entry;
+const { title, tagline } = data.hero!;
+
+const documents = [
+  { name: 'Checkout spec', line: 'Refunds follow' },
+  { name: 'Billing spec', line: 'Refund eligibility is' },
+  { name: 'Support playbook', line: 'Apply' },
+];
+---
+
+<div class="opening" data-rule-change data-state="before">
+  <div class="words">
+    <h1 id="_top" data-page-title>{title}</h1>
+    <div class="offer">
+      <p class="lead">{tagline}</p>
+      <div class="actions">
+        <button type="button" class="change" data-toggle hidden>Change the rule</button>
+        <a class="shop" href="/example/">See the example shop</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="rule">
+      <p class="label">The rule, <code>BR-REFUND-001</code></p>
+      <p class="sentence">
+        Refunds are accepted within
+        <strong class="days" data-days>30 days</strong>
+        of delivery.
+      </p>
+    </div>
+    <div class="cited">
+      <p class="label" id="cited-by">Documents that cite it</p>
+      <ul aria-labelledby="cited-by">
+        {
+          documents.map(({ name, line }) => (
+            <li>
+              <span class="doc">
+                <span class="name">{name}</span>
+                <span class="line">
+                  {line} <code>BR-REFUND-001</code>
+                </span>
+              </span>
+              <span class="status" data-status>
+                Up to date
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <p class="note">
+    Simulated example. Only documents that record a citation are checked. <a
+      href="#see-a-real-check">See the real output</a
+    >.
+  </p>
+  <p class="sr-only" role="status" data-announce></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-rule-change]')) {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const days = root.querySelector('[data-days]')!;
+    const statuses = root.querySelectorAll('[data-status]');
+    const announce = root.querySelector('[data-announce]')!;
+
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      const changed = root.dataset.state === 'before';
+      root.dataset.state = changed ? 'after' : 'before';
+      days.textContent = changed ? '14 days' : '30 days';
+      for (const status of statuses) status.textContent = changed ? 'Needs review' : 'Up to date';
+      toggle.textContent = changed ? 'Restore the rule' : 'Change the rule';
+      announce.textContent = changed
+        ? 'The rule now says 14 days. Three documents need review.'
+        : 'The rule says 30 days again. Three documents are up to date.';
+    });
+  }
+</script>
+
+<style>
+  .opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3.2vw, 2.75rem);
+    padding-block: clamp(1.75rem, 5vh, 3.75rem) 1rem;
+  }
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  h1 {
+    margin: 0;
+    /* The vw cap keeps the longest word on a phone with enlarged text. */
+    font-size: min(clamp(2.15rem, 1.35rem + 3vw, 3.5rem), 15vw);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+    text-wrap: balance;
+  }
+  .lead {
+    margin: 0;
+    max-width: 30rem;
+    font-size: var(--sl-text-lg);
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+  .change {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.35rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .change:hover {
+    background: var(--sl-color-white);
+  }
+  .change[hidden] {
+    display: none;
+  }
+  .shop {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--sl-color-white);
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+  }
+  .change:focus-visible,
+  .opening a:focus-visible {
+    outline: 3px solid var(--sl-color-text-accent);
+    outline-offset: 3px;
+  }
+
+  /* Blueprint Deep in both themes, like the header. */
+  .panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: clamp(1.25rem, 3.4vw, 3rem);
+    border-radius: 0.75rem;
+    background: var(--pdac-blueprint-deep);
+    color: var(--pdac-paper);
+  }
+  .panel p,
+  .panel ul {
+    margin: 0;
+  }
+  .label {
+    font-size: var(--sl-text-sm);
+    color: var(--pdac-ice);
+  }
+  .panel code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: 0.93em;
+    overflow-wrap: anywhere;
+  }
+  .sentence {
+    padding-top: 0.75rem;
+    font-size: clamp(1.15rem, 1rem + 0.7vw, 1.5rem);
+    line-height: 1.35;
+  }
+  .days {
+    display: block;
+    font-size: min(clamp(3.75rem, 2rem + 7.6vw, 8rem), 17vw);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .panel ul {
+    padding: 0.5rem 0 0;
+    list-style: none;
+  }
+  .panel li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
+    padding-block: 0.85rem;
+  }
+  .panel li + li {
+    border-top: 1px solid rgb(202 220 252 / 0.22);
+  }
+  .doc {
+    flex: 1 1 8rem;
+    min-width: 0;
+  }
+  .name {
+    display: block;
+    font-weight: 600;
+  }
+  .line {
+    display: block;
+    font-size: var(--sl-text-sm);
+    color: var(--pdac-ice);
+  }
+  /* An ID moves to the next line whole. */
+  .line code {
+    display: inline-block;
+  }
+  .status {
+    padding: 0.2rem 0.65rem;
+    border: 1px solid rgb(202 220 252 / 0.45);
+    border-radius: 0.35rem;
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  [data-state='after'] .status {
+    border-color: #ffc857;
+    background: #ffc857;
+    color: #1f2328;
+  }
+  [data-state='after'] .days {
+    color: #ffc857;
+  }
+  .note {
+    margin: -0.75rem 0 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .note a {
+    color: var(--sl-color-text-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .days,
+    .status {
+      transition:
+        color 200ms ease,
+        background-color 200ms ease,
+        border-color 200ms ease;
+    }
+    .panel li:nth-child(2) .status {
+      transition-delay: 90ms;
+    }
+    .panel li:nth-child(3) .status {
+      transition-delay: 180ms;
+    }
+  }
+
+  @media (min-width: 50rem) {
+    .words {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: end;
+      gap: 2rem;
+    }
+    .panel {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: center;
+    }
+  }
+</style>

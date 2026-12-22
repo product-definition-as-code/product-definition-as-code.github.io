@@ -1,0 +1,11 @@
+---
+// Override of Starlight's Hero. Only the homepage gets the interactive opening;
+// every other page with a hero (the 404 page) keeps the stock component.
+import Default from '@astrojs/starlight/components/Hero.astro';
+import RuleChange from './home/RuleChange.astro';
+
+const { id } = Astro.locals.starlightRoute;
+const isHome = id === '' || id === 'index';
+---
+
+{isHome ? <RuleChange /> : <Default />}
