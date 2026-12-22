@@ -3,9 +3,10 @@
 //   node scripts/update-example-snapshot.mjs [path-to-productshape] [--check] [--allow-dirty]
 //
 // The example model lives in the ProductShape repository (examples/shop). This script runs that
-// checkout's built CLI against it and writes two files here:
+// checkout's built CLI against it. It runs the example's tests first, so the Snapshot carries the
+// results recorded at that revision. It writes two files here:
 //   public/example/shop/index.html   the standalone, read-only Snapshot
-//   src/data/example-snapshot.json   where it came from: CLI version, source revision, counts
+//   src/data/example-snapshot.json   where it came from: CLI version, source revision, counts, results
 // The /example/ page reads the JSON, so the provenance line cannot disagree with the file.
 //
 // --check regenerates in memory and exits 1 if either committed file differs, so a stale copy
@@ -53,23 +54,36 @@ if (dirty && !allowDirty) {
   );
 }
 
-const result = spawnSync(
-  process.execPath,
-  [
-    cli,
-    'graph',
-    '--format',
-    'html',
-    '--product-name',
-    'Example shop',
-    '--product-url',
-    'https://github.com/juangcarmona/productshape',
-  ],
-  { cwd: example, encoding: 'utf8' },
-);
-if (result.status !== 0) fail(`Generation failed:\n${result.stdout}${result.stderr}`);
+function run(step, ...stepArgs) {
+  const result = spawnSync(process.execPath, stepArgs, { cwd: example, encoding: 'utf8' });
+  if (result.status !== 0) fail(`${step} failed:\n${result.stdout}${result.stderr}`);
+  return result.stdout;
+}
 
-const snapshot = await readFile(join(example, '.product', 'generated', 'snapshot.html'), 'utf8');
+// Coverage views need the 0.5.0 semantics, which a repository has to ask for.
+const prodshape = [cli, '--spec-version', '0.5.0'];
+run(
+  'Recording the test results',
+  join('tests', 'record-evidence.mjs'),
+  ...(allowDirty ? ['--allow-dirty'] : []),
+);
+run(
+  'Generation',
+  ...prodshape,
+  'graph',
+  '--format',
+  'html',
+  '--evidence-from-config',
+  '--product-name',
+  'Example shop',
+  '--product-url',
+  'https://github.com/juangcarmona/productshape',
+);
+const coverage = JSON.parse(
+  run('Coverage', ...prodshape, 'evidence', 'coverage', '--format', 'json'),
+);
+
+const snapshot = await readFile(join(example, '.product', 'generated', 'explorer.html'), 'utf8');
 const graph = JSON.parse(
   await readFile(join(example, '.product', 'generated', 'product-graph.json'), 'utf8'),
 );
@@ -85,6 +99,8 @@ const provenance = `${JSON.stringify(
     sourceRevision: git('rev-parse', 'HEAD'),
     artifacts: graph.nodes.length,
     relationships: graph.edges.length,
+    checks: coverage.summary.active.entries,
+    passing: coverage.summary.active.states.passing,
   },
   null,
   2,
