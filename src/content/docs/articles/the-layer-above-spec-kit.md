@@ -28,7 +28,7 @@ Take the most popular request: import a PRD, decompose it into feature specs, ke
 
 Importing copies the PRD. Decomposing decides how work is cut, which belongs to the team and its delivery tool, not to the tool that holds product intent. And a synced copy is exactly the thing no verifier can help with: once the rule is restated in three specs, a change to the original leaves three grammatical, plausible, silently wrong paraphrases. Prose does not have a compiler.
 
-The [previous article](./your-software-specification-is-not-your-product-definition/) makes that argument in general. Spec Kit made it concrete: the missing layer is not a PRD importer. It is an accepted product definition that feature specs can cite instead of restating, with a deterministic way to find every citation whose meaning has moved.
+The [previous article](../your-software-specification-is-not-your-product-definition/) makes that argument in general. Spec Kit made it concrete: the missing layer is not a PRD importer. It is an accepted product definition that feature specs can cite instead of restating, with a deterministic way to find every citation whose meaning has moved.
 
 ## The fill, in three layers
 
