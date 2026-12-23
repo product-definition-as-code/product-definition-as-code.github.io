@@ -22,7 +22,7 @@ After `npm run build`, `npm run check:links` fails if any internal link, image o
 
 ## Example Product Snapshot
 
-`/example/shop/` serves a Product Snapshot of the shop model in the ProductShape repository (`examples/shop`). It is generated, not authored: `scripts/update-example-snapshot.mjs` runs a ProductShape checkout's built CLI against that model and writes `public/example/shop/index.html` together with `src/data/example-snapshot.json`, which the `/example/` page reads for its provenance line.
+`/example/shop/` serves a Product Snapshot of the shop model in the ProductShape repository (`examples/shop`). It is generated, not authored: `scripts/update-example-snapshot.mjs` runs the example's tests and a ProductShape checkout's built CLI against that model, so the page carries the results recorded at that revision, and writes `public/example/shop/index.html` together with `src/data/example-snapshot.json`, which the `/example/` page reads for its provenance line.
 
 ```bash
 # in ../productshape: pnpm install && pnpm build

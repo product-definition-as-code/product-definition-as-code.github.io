@@ -25,10 +25,24 @@ read-only, it works offline and it stores nothing.
 
 ## Things to try
 
-- Search for `BR-REFUND-001` and follow it to the use cases it applies to.
+- [Open `BR-REFUND-001`](/example/shop/#/focus/BR-REFUND-001?o=c) and follow it to the use cases it governs.
+- [Open the order lifecycle](/example/shop/#/artifacts/LC-ORDER) to see the states an order goes through and the rule behind each transition.
 - Open the journey "Get money back" and walk its steps.
-- Read how each kind of artifact connects to the others, then open a cell to see which artifacts
-  sit behind a number.
+- Press `l` to open the side panel, which reads the selected artifact in business wording.
+
+## Recorded test results
+
+The shop has a little code and a few tests. They run before this page is generated, and each
+result cites the version of the requirement or behaviour it checks. {provenance.passing} of
+the {provenance.checks} checks in the model have a passing result. The others have no recorded result, and
+the page says so.
+
+Turn on **Coverage** in the Focus or Columns view to see the results on the map, or
+[list what has no evidence](/example/shop/#/artifacts?r=no-evidence). If a requirement changes,
+its earlier results show as outdated until someone reviews the test.
+
+These are recorded results. They do not prove that the product does what the definition says: a
+test can pass and still check the wrong thing.
 
 ## Where it comes from
 

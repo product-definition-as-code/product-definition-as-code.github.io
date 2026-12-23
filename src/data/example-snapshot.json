@@ -1,9 +1,11 @@
 {
   "generator": "ProductShape",
-  "version": "0.24.0",
+  "version": "0.28.1",
   "sourceRepository": "https://github.com/juangcarmona/productshape",
   "sourcePath": "examples/shop",
-  "sourceRevision": "c90b63ea25b78343c6f2b2bd4aa3f020e116cec4",
-  "artifacts": 39,
-  "relationships": 105
+  "sourceRevision": "7eeb1d8e80fea5557d09e320ae756de27210aa25",
+  "artifacts": 45,
+  "relationships": 132,
+  "checks": 16,
+  "passing": 10
 }
